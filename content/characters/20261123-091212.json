@@ -88,12 +88,21 @@
       "name": "榊原創介",
       "url": "https://s.kyarapu.com/s/6b091a27bb06e15e96fbf208",
       "early": false
+    },
+    {
+      "name": "榊原智紘",
+      "url": "https://s.kyarapu.com/s/6b0bb136dd6619f36b923897",
+      "early": false
     }
   ],
   "updates": [
     {
+      "date": "2026-11-29",
+      "text": "智紘トーク公開"
+    },
+    {
       "date": "2026-11-27",
-      "text": "創介トーク版公開"
+      "text": "創介トーク公開"
     }
   ],
   "illust_tags": []
