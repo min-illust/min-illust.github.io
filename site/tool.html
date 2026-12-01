@@ -145,11 +145,20 @@ input[type=range]{width:100%;accent-color:var(--hot)}
       return n ? s / n : 128;
     } catch (e) { return 128; }
   }
-  function stamp(ctx, img, x, y, w, h, bold) {
+  // 太さ用に重ねたサインを、まず不透明のまま別キャンバスに作る（重なりで濃くならないように）
+  function thick(img, w, h, bold) {
     const r = bold * Math.max(1, w / 400);
-    if (!r) { ctx.drawImage(img, x, y, w, h); return; }
-    for (let a = 0; a < 8; a++) ctx.drawImage(img, x + Math.cos(a * Math.PI / 4) * r, y + Math.sin(a * Math.PI / 4) * r, w, h);
-    ctx.drawImage(img, x, y, w, h);
+    const p = Math.ceil(r) + 1;
+    const c = document.createElement("canvas");
+    c.width = Math.ceil(w + p * 2); c.height = Math.ceil(h + p * 2);
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+    if (r) for (let a = 0; a < 8; a++) x.drawImage(img, p + Math.cos(a * Math.PI / 4) * r, p + Math.sin(a * Math.PI / 4) * r, w, h);
+    x.drawImage(img, p, p, w, h);
+    return { c, p };
+  }
+  function stamp(ctx, img, x, y, w, h, bold, pre) {
+    const t = pre || thick(img, w, h, bold);
+    ctx.drawImage(t.c, x - t.p, y - t.p);
   }
   let lastBox = null; // プレビューでのサインの位置（ドラッグ判定用）
   function render(bmp, it, previewMax) {
@@ -172,8 +181,9 @@ input[type=range]{width:100%;accent-color:var(--hot)}
       const img = tint(col);
       ctx.translate(W / 2, H / 2); ctx.rotate(-20 * Math.PI / 180);
       const span = Math.hypot(W, H), gx = lw * 1.6, gy = lh * 2.4;
+      const pre = thick(img, lw, lh, S.bd);
       for (let yy = -span / 2, row = 0; yy < span / 2; yy += gy, row++)
-        for (let xx = -span / 2 + (row % 2 ? gx / 2 : 0); xx < span / 2; xx += gx) stamp(ctx, img, xx, yy, lw, lh, S.bd);
+        for (let xx = -span / 2 + (row % 2 ? gx / 2 : 0); xx < span / 2; xx += gx) stamp(ctx, img, xx, yy, lw, lh, S.bd, pre);
     } else {
       const lw = W * S.sz / 100, lh = lw * ratio;
       let x = W - lw - m, y = H - lh - m;
