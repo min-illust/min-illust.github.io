@@ -101,12 +101,21 @@
       "name": "九条陽太",
       "url": "https://s.kyarapu.com/s/6b09a8e6d25efb36d52bd5a5",
       "early": false
+    },
+    {
+      "name": "宮瀬春臣",
+      "url": "https://s.kyarapu.com/s/6b0ee36a73d3b77884f4ee7c",
+      "early": false
     }
   ],
   "talk": "https://s.kyarapu.com/s/6afd645d1dd381218cd2ce06",
   "talk_early": false,
   "talks": [],
   "updates": [
+    {
+      "date": "2026-12-02",
+      "text": "春臣ストーリー公開"
+    },
     {
       "date": "2026-11-28",
       "text": "陽太ストーリー公開"
