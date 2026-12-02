@@ -11,11 +11,14 @@
   "images": [],
   "images_bulk": [
     "/images/月と金魚_3.jpg",
+    "/images/初雪の夜_Min.jpg",
     "/images/夜の屋上_2.jpg",
-    "/images/星の便.jpg"
+    "/images/星の便.jpg",
+    "/images/光と影のブラインド_Min.jpg",
+    "/images/ホテルの朝_Min.jpg"
   ],
-  "bulk_captions": "月と金魚\n夜の屋上\n星を集める夜",
-  "bulk_charas": "鷹峰尊士\n鷹峰凪\n鷹峰澪",
+  "bulk_captions": "月と金魚\n初雪の夜\n夜の屋上\n星を集める夜\n光と影のブラインド\nホテルの朝",
+  "bulk_charas": "鷹峰尊士\n鷹峰尊士\n鷹峰凪\n鷹峰澪\n鷹峰澪\n鷹峰龍一",
   "bulk_tags": "",
   "bulk_cover": null,
   "media": [],
