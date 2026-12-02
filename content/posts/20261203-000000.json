@@ -1,0 +1,59 @@
+{
+  "title": "",
+  "date": "2026-12-03",
+  "category": "AI CHARACTERS",
+  "work": "クズな兄貴とその腹黒親友",
+  "work_name": "",
+  "charas": [],
+  "works_with": [],
+  "charas_any": [],
+  "charas_free": [],
+  "images": [
+    {
+      "src": "/images/マフラーを巻いて_Min.jpg",
+      "caption": "マフラーを巻いて",
+      "cover": false,
+      "charas": [
+        "宮瀬春臣"
+      ],
+      "tags": []
+    },
+    {
+      "src": "/images/寝起きのコーヒー_Min.jpg",
+      "caption": "寝起きのコーヒー_",
+      "cover": false,
+      "charas": [
+        "宮瀬春臣"
+      ],
+      "tags": []
+    },
+    {
+      "src": "/images/ステッカーコラージュ_Min.jpg",
+      "caption": "ステッカーコラージュ",
+      "cover": false,
+      "charas": [
+        "九条陽太"
+      ],
+      "tags": []
+    },
+    {
+      "src": "/images/ストロベリーミルク_3_Min.jpg",
+      "caption": "ストロベリーミルク",
+      "cover": false,
+      "charas": [
+        "九条陽太"
+      ],
+      "tags": []
+    }
+  ],
+  "images_bulk": [],
+  "bulk_captions": "",
+  "bulk_charas": "",
+  "bulk_tags": "",
+  "bulk_cover": null,
+  "media": [],
+  "comment": "",
+  "tags": [],
+  "charapu": "",
+  "pickup": false
+}
