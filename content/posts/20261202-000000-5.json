@@ -1,0 +1,41 @@
+{
+  "title": "",
+  "date": "2026-12-02",
+  "category": "AI CHARACTERS",
+  "work": "彼氏に二股バレました",
+  "work_name": "",
+  "charas": [],
+  "works_with": [],
+  "charas_any": [],
+  "charas_free": [],
+  "images": [
+    {
+      "src": "/images/黒いチェス盤_Min.jpg",
+      "caption": "黒いチェス盤",
+      "cover": false,
+      "charas": [
+        "鈴村彗"
+      ],
+      "tags": []
+    },
+    {
+      "src": "/images/赤い糸_Min.jpg",
+      "caption": "赤い糸",
+      "cover": false,
+      "charas": [
+        "倉持斗亜"
+      ],
+      "tags": []
+    }
+  ],
+  "images_bulk": [],
+  "bulk_captions": "",
+  "bulk_charas": "",
+  "bulk_tags": "",
+  "bulk_cover": null,
+  "media": [],
+  "comment": "",
+  "tags": [],
+  "charapu": "",
+  "pickup": false
+}
