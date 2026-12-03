@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T22:33:24.645Z",
+  "updated": "2026-12-03T13:23:59.723Z",
   "counts": {
     "request/illust/あの子と彼氏と彼氏の弟": {
       "type": "illust",
@@ -15,6 +15,11 @@
       "type": "talk",
       "title": "あの子と彼氏と彼氏の弟",
       "count": 2
+    },
+    "request/illust/毒舌彼氏": {
+      "type": "illust",
+      "title": "毒舌彼氏",
+      "count": 1
     },
     "request/talk/遊び人の彼が私に本気になったら": {
       "type": "talk",
