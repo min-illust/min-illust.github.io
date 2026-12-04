@@ -1,10 +1,15 @@
 {
-  "updated": "2026-12-04T08:36:44.542Z",
+  "updated": "2026-12-04T17:58:01.681Z",
   "counts": {
     "request/illust/あの子と彼氏と彼氏の弟": {
       "type": "illust",
       "title": "あの子と彼氏と彼氏の弟",
-      "count": 7
+      "count": 8
+    },
+    "request/illust/幼なじみの望くんは片想い中": {
+      "type": "illust",
+      "title": "幼なじみの望くんは片想い中",
+      "count": 4
     },
     "request/illust/クズな兄貴とその腹黒親友": {
       "type": "illust",
@@ -15,11 +20,6 @@
       "type": "illust",
       "title": "彼氏が元カノ優先するんだが",
       "count": 3
-    },
-    "request/illust/幼なじみの望くんは片想い中": {
-      "type": "illust",
-      "title": "幼なじみの望くんは片想い中",
-      "count": 2
     },
     "request/talk/あの子と彼氏と彼氏の弟": {
       "type": "talk",
