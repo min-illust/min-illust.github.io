@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -34,6 +34,15 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # 管理画面の「コラボ相手のキャラ名」の候補を最新にしておく（変わったときだけ保存。保存しても作り直しは起きない）
+      - run: |
+          if ! git diff --quiet -- content/chara_names.json || [ -n "$(git status --porcelain content/chara_names.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/chara_names.json
+            git commit -m "キャラ名一覧を更新"
+            git pull --rebase -q origin main && git push -q || echo "次の回で保存します"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -399,6 +399,14 @@ characters.sort((a, b) => b.published.localeCompare(a.published) || b.id.localeC
   // 最新データ（ページが古く覚えられていても、開くたびにこちらを読む）
   await fs.mkdir(path.join(OUT, "data"), { recursive: true });
   const listed = characters.filter((c) => c.visibility !== "非表示");
+  // コラボ相手のキャラ名の候補：全作品のキャラ名を重複なしで（同じキャラを複数作品に出すと管理画面がエラーになるため）
+  {
+    const names = [...new Set(characters.flatMap((c) => c.charas || []).map((n) => String(n).trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ja"));
+    const file = path.join(ROOT, "content/chara_names.json");
+    const next = JSON.stringify({ names }, null, 2) + "\n";
+    const prev = await fs.readFile(file, "utf8").catch(() => "");
+    if (prev !== next) await fs.writeFile(file, next);
+  }
   // 今後の予定：日付・時期の判定は見たときの日付で行うので、ここでは材料だけ渡す
   const schedRaw = await fs.readFile(path.join(ROOT, "content/schedule.json"), "utf8").then(JSON.parse).catch(() => ({}));
   const ymd = (v) => { const m = String(v || "").match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}-${m[2]}-${m[3]}` : ""; };

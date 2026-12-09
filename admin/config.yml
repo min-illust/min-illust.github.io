@@ -81,10 +81,11 @@ collections:
       - name: charas_any
         label: コラボ相手のキャラ名（全作品のキャラから・複数OK・任意）
         widget: relation
-        collection: characters
-        value_field: "charas.*"
-        search_fields: ["charas.*"]
-        display_fields: ["charas.*"]
+        collection: settings
+        file: chara_names
+        value_field: "names.*"
+        search_fields: ["names.*"]
+        display_fields: ["names.*"]
         multiple: true
         required: false
         hint: "一緒に出ている作品のキャラを選びます（上の「キャラ名」は選んだメインの作品のキャラだけが候補に出るため）"
@@ -282,6 +283,12 @@ collections:
             fields:
               - { name: name, label: キャラ名（名前のないオリジナルは「オリジナル」）, widget: string }
               - { name: image, label: 表紙の画像, widget: image, choose_url: false }
+      - name: chara_names
+        label: キャラ名一覧（自動で作られます・さわらなくてOK）
+        file: content/chara_names.json
+        format: json
+        fields:
+          - { name: names, label: キャラ名（同じ名前は1つにまとめています）, widget: list, required: false }
       - name: schedule
         label: 今後の予定
         file: content/schedule.json
