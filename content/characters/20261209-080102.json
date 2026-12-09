@@ -1,0 +1,155 @@
+{
+  "title": "まともな奴いないの？",
+  "published": "2026-12-09",
+  "category": "シミュレーション",
+  "genres": [
+    "日常・現代"
+  ],
+  "tagline": "",
+  "synopsis": "本音や秘密を語り合う匿名チャットで、4人の男性とマッチング。\nしかし、話していくうちに、それぞれのクセの強さが明らかになっていく……。",
+  "profiles": [
+    {
+      "name": "柳 周",
+      "birthday": "11/12",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "AB型"
+        },
+        {
+          "label": "身長",
+          "value": "184cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "蕎麦、刺身"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "甘すぎる菓子"
+        },
+        {
+          "label": "趣味",
+          "value": "読書、一人旅、ドライブ"
+        },
+        {
+          "label": "ペット",
+          "value": "イタリアングレーハウンド"
+        }
+      ]
+    },
+    {
+      "name": "白瀬 理央",
+      "birthday": "5/24",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "O型"
+        },
+        {
+          "label": "身長",
+          "value": "177cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "アサイーボウル、焼肉"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "パクチー"
+        },
+        {
+          "label": "趣味",
+          "value": "美容、ファッション、カフェ巡り"
+        },
+        {
+          "label": "特技",
+          "value": "動画編集"
+        }
+      ]
+    },
+    {
+      "name": "黒羽 玲司",
+      "birthday": "8/6",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "B型"
+        },
+        {
+          "label": "身長",
+          "value": "182cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "激辛ラーメン、餃子"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "生クリーム"
+        },
+        {
+          "label": "趣味",
+          "value": "麻雀、対戦ゲーム、ポーカー"
+        },
+        {
+          "label": "ペット",
+          "value": "ヒョウモントカゲモドキ"
+        }
+      ]
+    },
+    {
+      "name": "藤谷 陸",
+      "birthday": "3/17",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "A型"
+        },
+        {
+          "label": "身長",
+          "value": "179cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "オムライス、唐揚げ"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "セロリ"
+        },
+        {
+          "label": "趣味",
+          "value": "フットサル、音楽鑑賞、ドライブ"
+        },
+        {
+          "label": "特技",
+          "value": "クレーンゲーム"
+        }
+      ]
+    }
+  ],
+  "charas": [
+    "柳 周",
+    "白瀬 理央",
+    "黒羽 玲司",
+    "藤谷 陸"
+  ],
+  "tags": [
+    "チャットルーム"
+  ],
+  "featured": false,
+  "visibility": "通常",
+  "release_plan": "",
+  "remake": false,
+  "thumb": "/images/メイン_3.png",
+  "story": "",
+  "story_early": false,
+  "story_name": "",
+  "stories_more": [],
+  "talk": "https://s.kyarapu.com/s/6b190a788c8edb7370a65ff8",
+  "talk_early": false,
+  "talks": [],
+  "updates": [],
+  "illust_tags": []
+}
