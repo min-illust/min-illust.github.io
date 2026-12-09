@@ -282,6 +282,37 @@ collections:
             fields:
               - { name: name, label: キャラ名（名前のないオリジナルは「オリジナル」）, widget: string }
               - { name: image, label: 表紙の画像, widget: image, choose_url: false }
+      - name: schedule
+        label: 今後の予定
+        file: content/schedule.json
+        format: json
+        fields:
+          - name: items
+            label: 予定（キャラ一覧のTOPに出ます）
+            label_singular: 予定
+            widget: list
+            required: false
+            summary: "{{fields.date}}{{fields.period}} {{fields.text}}"
+            fields:
+              - { name: text, label: 内容（例：新作公開予定、トーク版（澪）追加予定）, widget: string }
+              - { name: date, label: 日付（決まっているとき。過ぎたら自動で消えます）, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+              - name: period
+                label: 時期（日付が決まっていないとき）
+                widget: select
+                options: [今月中, 来月, 近日, 時期未定]
+                default: 時期未定
+                required: true
+                hint: "日付を入れたときは日付が優先されます。「今月中」は月が変わると消え、「来月」は月が変わると「今月中」になります"
+              - { name: added, label: 入力した日（自動で入ります・さわらなくてOK）, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+              - name: work
+                label: 作品（任意・選ぶと作品ページに飛べます。非表示の作品は名前もリンクも出ません）
+                widget: relation
+                collection: characters
+                search_fields: [title]
+                display_fields: [title]
+                value_field: title
+                options_length: 200
+                required: false
       - name: site
         label: サイト情報
         file: content/site.json

@@ -399,7 +399,29 @@ characters.sort((a, b) => b.published.localeCompare(a.published) || b.id.localeC
   // 最新データ（ページが古く覚えられていても、開くたびにこちらを読む）
   await fs.mkdir(path.join(OUT, "data"), { recursive: true });
   const listed = characters.filter((c) => c.visibility !== "非表示");
-  await fs.writeFile(path.join(OUT, "data/chara.json"), JSON.stringify({ updated: new Date().toISOString(), characters: listed }));
+  // 今後の予定：日付・時期の判定は見たときの日付で行うので、ここでは材料だけ渡す
+  const schedRaw = await fs.readFile(path.join(ROOT, "content/schedule.json"), "utf8").then(JSON.parse).catch(() => ({}));
+  const ymd = (v) => { const m = String(v || "").match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}-${m[2]}-${m[3]}` : ""; };
+  const schedule = [];
+  for (const it of Array.isArray(schedRaw.items) ? schedRaw.items : []) {
+    const text = String((it && it.text) || "").trim();
+    if (!text) continue;
+    const w = it.work ? characters.find((c) => c.title === String(it.work).trim()) : null;
+    const showWork = w && w.visibility !== "非表示";
+    schedule.push({ text, date: ymd(it.date), period: String(it.period || "時期未定").trim(), added: ymd(it.added), work: showWork ? { id: w.id, title: w.title } : null });
+  }
+  // 先行公開の「一般公開の予定」から日付が読めるものも入れる（例：12/15、11/27 21時頃）
+  for (const c of listed) {
+    if (c.visibility !== "先行公開" || !c.releasePlan) continue;
+    const m = c.releasePlan.match(/(\d{1,2})\s*[\/月]\s*(\d{1,2})/);
+    if (!m) continue;
+    const base = new Date((c.published || new Date().toISOString().slice(0, 10)) + "T00:00:00+09:00");
+    let y = base.getFullYear();
+    const mm = +m[1], dd = +m[2];
+    if (mm < base.getMonth() + 1 - 6) y++; // 年をまたぐ予定（12月に公開して1月に一般公開など）
+    schedule.push({ text: "キャラぷで一般公開", date: `${y}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`, period: "", added: "", note: c.releasePlan, work: { id: c.id, title: c.title } });
+  }
+  await fs.writeFile(path.join(OUT, "data/chara.json"), JSON.stringify({ updated: new Date().toISOString(), characters: listed, schedule }));
 
   // 一覧ページ（/chara/）
   await fs.mkdir(path.join(OUT, "chara"), { recursive: true });
