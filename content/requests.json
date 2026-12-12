@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T20:52:02.434Z",
+  "updated": "2026-12-12T11:05:00.451Z",
   "counts": {
     "request/illust/あの子と彼氏と彼氏の弟": {
       "type": "illust",
@@ -15,6 +15,11 @@
       "type": "illust",
       "title": "幼なじみの望くんは片想い中",
       "count": 7
+    },
+    "request/illust/毒舌彼氏": {
+      "type": "illust",
+      "title": "毒舌彼氏",
+      "count": 3
     },
     "request/illust/クズな兄貴とその腹黒親友": {
       "type": "illust",
@@ -36,15 +41,15 @@
       "title": "まともな奴いないの？",
       "count": 2
     },
-    "request/illust/毒舌彼氏": {
-      "type": "illust",
-      "title": "毒舌彼氏",
-      "count": 2
-    },
     "request/talk/あの子と彼氏と彼氏の弟": {
       "type": "talk",
       "title": "あの子と彼氏と彼氏の弟",
       "count": 2
+    },
+    "request/illust/激重彼氏に今日も怒られてます": {
+      "type": "illust",
+      "title": "激重彼氏に今日も怒られてます",
+      "count": 1
     },
     "request/story/どっちもどっち。": {
       "type": "story",
