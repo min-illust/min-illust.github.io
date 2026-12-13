@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T02:53:42.176Z",
+  "updated": "2026-12-13T17:40:10.787Z",
   "counts": {
     "request/illust/まともな奴いないの？": {
       "type": "illust",
@@ -19,7 +19,7 @@
     "request/illust/どっちもどっち。": {
       "type": "illust",
       "title": "どっちもどっち。",
-      "count": 3
+      "count": 4
     },
     "request/story/まともな奴いないの？": {
       "type": "story",
@@ -41,6 +41,11 @@
       "title": "彼氏が元カノ優先するんだが",
       "count": 3
     },
+    "request/illust/激重彼氏に今日も怒られてます": {
+      "type": "illust",
+      "title": "激重彼氏に今日も怒られてます",
+      "count": 2
+    },
     "request/talk/あの子と彼氏と彼氏の弟": {
       "type": "talk",
       "title": "あの子と彼氏と彼氏の弟",
@@ -54,11 +59,6 @@
     "request/illust/お前のその反応がたまんない": {
       "type": "illust",
       "title": "お前のその反応がたまんない",
-      "count": 1
-    },
-    "request/illust/激重彼氏に今日も怒られてます": {
-      "type": "illust",
-      "title": "激重彼氏に今日も怒られてます",
       "count": 1
     },
     "request/story/どっちもどっち。": {
