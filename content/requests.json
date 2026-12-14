@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T17:40:10.787Z",
+  "updated": "2026-12-14T07:52:42.345Z",
   "counts": {
     "request/illust/まともな奴いないの？": {
       "type": "illust",
@@ -19,16 +19,16 @@
     "request/illust/どっちもどっち。": {
       "type": "illust",
       "title": "どっちもどっち。",
+      "count": 5
+    },
+    "request/illust/毒舌彼氏": {
+      "type": "illust",
+      "title": "毒舌彼氏",
       "count": 4
     },
     "request/story/まともな奴いないの？": {
       "type": "story",
       "title": "まともな奴いないの？",
-      "count": 3
-    },
-    "request/illust/毒舌彼氏": {
-      "type": "illust",
-      "title": "毒舌彼氏",
       "count": 3
     },
     "request/illust/クズな兄貴とその腹黒親友": {
