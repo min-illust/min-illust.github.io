@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-14T07:52:42.345Z",
+  "updated": "2026-12-15T05:05:46.001Z",
   "counts": {
+    "request/illust/どっちもどっち。": {
+      "type": "illust",
+      "title": "どっちもどっち。",
+      "count": 11
+    },
     "request/illust/まともな奴いないの？": {
       "type": "illust",
       "title": "まともな奴いないの？",
@@ -16,15 +21,15 @@
       "title": "幼なじみの望くんは片想い中",
       "count": 7
     },
-    "request/illust/どっちもどっち。": {
-      "type": "illust",
-      "title": "どっちもどっち。",
-      "count": 5
-    },
     "request/illust/毒舌彼氏": {
       "type": "illust",
       "title": "毒舌彼氏",
       "count": 4
+    },
+    "request/illust/お前のその反応がたまんない": {
+      "type": "illust",
+      "title": "お前のその反応がたまんない",
+      "count": 3
     },
     "request/story/まともな奴いないの？": {
       "type": "story",
@@ -54,11 +59,6 @@
     "request/illust/極道一家鷹峰三兄弟": {
       "type": "illust",
       "title": "極道一家鷹峰三兄弟",
-      "count": 1
-    },
-    "request/illust/お前のその反応がたまんない": {
-      "type": "illust",
-      "title": "お前のその反応がたまんない",
       "count": 1
     },
     "request/story/どっちもどっち。": {
