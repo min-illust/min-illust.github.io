@@ -35,14 +35,25 @@
       ]
     }
   ],
-  "charas": [],
-  "tags": [],
+  "charas": [
+    "久世朔弥"
+  ],
+  "tags": [
+    "彼氏",
+    "毒舌"
+  ],
   "featured": false,
-  "thumb": "/images/00_朔弥.png",
+  "visibility": "通常",
+  "release_plan": "",
+  "remake": false,
+  "thumb": "/images/00_元絵正面.png",
   "story": "https://s.kyarapu.com/s/6a580b888576c85ea40dcf7d",
+  "story_early": false,
+  "story_name": "",
+  "stories_more": [],
   "talk": "https://s.kyarapu.com/s/6a548dab1fd5ededa666a817",
+  "talk_early": false,
   "talks": [],
   "updates": [],
-  "illust_tags": [],
-  "visibility": "通常"
+  "illust_tags": []
 }
