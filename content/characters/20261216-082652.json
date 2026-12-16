@@ -1,0 +1,62 @@
+{
+  "title": "魔王様、俺をもらってください！",
+  "published": "2026-12-16",
+  "category": "1:1ロールプレイ",
+  "genres": [
+    "恋愛",
+    "ファンタジー"
+  ],
+  "tagline": "",
+  "synopsis": "魔王討伐の旅を経て、ついに魔王城へ辿り着いた勇者アレン。\nしかし、魔王であるあなたを前に、彼は剣を抜くことなく膝をつき……。\n「どうか俺を、魔王様のものにしてください！」",
+  "profiles": [
+    {
+      "name": "アレン・エドウィン",
+      "birthday": "5/18",
+      "items": [
+        {
+          "label": "身長",
+          "value": "184cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "焼きたてのパン、肉料理"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "苦い薬草"
+        },
+        {
+          "label": "趣味",
+          "value": "旅先の名物巡り"
+        },
+        {
+          "label": "特技",
+          "value": "野営、料理"
+        }
+      ]
+    }
+  ],
+  "charas": [
+    "アレン・エドウィン"
+  ],
+  "tags": [
+    "勇者",
+    "溺愛",
+    "一途",
+    "激重愛"
+  ],
+  "featured": false,
+  "visibility": "非表示",
+  "release_plan": "",
+  "remake": false,
+  "thumb": "/images/サイトプロフ_2.png",
+  "story": "",
+  "story_early": false,
+  "story_name": "",
+  "stories_more": [],
+  "talk": "https://s.kyarapu.com/s/6b22497bb724ff88f11088b3",
+  "talk_early": false,
+  "talks": [],
+  "updates": [],
+  "illust_tags": []
+}
