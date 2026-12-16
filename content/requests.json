@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-16T01:10:33.658Z",
+  "updated": "2026-12-16T12:23:57.957Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
       "title": "どっちもどっち。",
-      "count": 11
+      "count": 12
     },
     "request/illust/まともな奴いないの？": {
       "type": "illust",
@@ -46,6 +46,16 @@
       "title": "彼氏が元カノ優先するんだが",
       "count": 3
     },
+    "request/story/魔王様、俺をもらってください！": {
+      "type": "story",
+      "title": "魔王様、俺をもらってください！",
+      "count": 2
+    },
+    "request/illust/極道一家鷹峰三兄弟": {
+      "type": "illust",
+      "title": "極道一家鷹峰三兄弟",
+      "count": 2
+    },
     "request/illust/激重彼氏に今日も怒られてます": {
       "type": "illust",
       "title": "激重彼氏に今日も怒られてます",
@@ -56,9 +66,9 @@
       "title": "あの子と彼氏と彼氏の弟",
       "count": 2
     },
-    "request/illust/極道一家鷹峰三兄弟": {
+    "request/illust/魔王様、俺をもらってください！": {
       "type": "illust",
-      "title": "極道一家鷹峰三兄弟",
+      "title": "魔王様、俺をもらってください！",
       "count": 1
     },
     "request/story/どっちもどっち。": {
