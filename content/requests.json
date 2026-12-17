@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:23:57.957Z",
+  "updated": "2026-12-17T16:33:39.241Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -65,6 +65,11 @@
       "type": "talk",
       "title": "あの子と彼氏と彼氏の弟",
       "count": 2
+    },
+    "request/illust/今ちょっと時間ある？": {
+      "type": "illust",
+      "title": "今ちょっと時間ある？",
+      "count": 1
     },
     "request/illust/魔王様、俺をもらってください！": {
       "type": "illust",
