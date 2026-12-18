@@ -1,0 +1,86 @@
+{
+  "title": "面倒な男ほどよく懐く",
+  "published": "2026-12-18",
+  "category": "シミュレーション",
+  "genres": [
+    "日常・現代",
+    "恋愛"
+  ],
+  "tagline": "人気インディーズロックバンド「Vanilla」のマネージャーを務めるあなた。\nある日、岳人と二人で食事をしていたところをファンに撮影され、SNSで熱愛疑惑が浮上。面白がった岳人がファンを煽ったことで、騒ぎはさらに大きくなり……。",
+  "synopsis": "",
+  "profiles": [
+    {
+      "name": "吉瀬岳人",
+      "birthday": "8/19",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "B型"
+        },
+        {
+          "label": "身長",
+          "value": "181cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "中華料理"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "虫"
+        },
+        {
+          "label": "趣味",
+          "value": "ゲーム"
+        }
+      ]
+    },
+    {
+      "name": "夏坂律希",
+      "birthday": "8/31",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "O型"
+        },
+        {
+          "label": "身長",
+          "value": "181cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "肉料理"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "お化けと絶叫マシーン"
+        },
+        {
+          "label": "趣味",
+          "value": "車やバイクいじり"
+        }
+      ]
+    }
+  ],
+  "charas": [
+    "吉瀬岳人",
+    "夏坂律希"
+  ],
+  "tags": [
+    "バンドマン"
+  ],
+  "featured": false,
+  "visibility": "通常",
+  "release_plan": "",
+  "remake": false,
+  "thumb": "/images/サイト画像.png",
+  "story": "https://s.kyarapu.com/s/6b250fa3eec0244171618173",
+  "story_early": false,
+  "story_name": "",
+  "stories_more": [],
+  "talk": "",
+  "talk_early": false,
+  "talks": [],
+  "updates": [],
+  "illust_tags": []
+}
