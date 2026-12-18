@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T16:33:39.241Z",
+  "updated": "2026-12-18T13:52:01.784Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -26,6 +26,11 @@
       "title": "毒舌彼氏",
       "count": 4
     },
+    "request/illust/クズな兄貴とその腹黒親友": {
+      "type": "illust",
+      "title": "クズな兄貴とその腹黒親友",
+      "count": 4
+    },
     "request/illust/お前のその反応がたまんない": {
       "type": "illust",
       "title": "お前のその反応がたまんない",
@@ -34,11 +39,6 @@
     "request/story/まともな奴いないの？": {
       "type": "story",
       "title": "まともな奴いないの？",
-      "count": 3
-    },
-    "request/illust/クズな兄貴とその腹黒親友": {
-      "type": "illust",
-      "title": "クズな兄貴とその腹黒親友",
       "count": 3
     },
     "request/illust/彼氏が元カノ優先するんだが": {
