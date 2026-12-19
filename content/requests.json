@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:52:01.784Z",
+  "updated": "2026-12-19T14:09:59.196Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -21,6 +21,11 @@
       "title": "幼なじみの望くんは片想い中",
       "count": 8
     },
+    "request/story/まともな奴いないの？": {
+      "type": "story",
+      "title": "まともな奴いないの？",
+      "count": 4
+    },
     "request/illust/毒舌彼氏": {
       "type": "illust",
       "title": "毒舌彼氏",
@@ -34,11 +39,6 @@
     "request/illust/お前のその反応がたまんない": {
       "type": "illust",
       "title": "お前のその反応がたまんない",
-      "count": 3
-    },
-    "request/story/まともな奴いないの？": {
-      "type": "story",
-      "title": "まともな奴いないの？",
       "count": 3
     },
     "request/illust/彼氏が元カノ優先するんだが": {
