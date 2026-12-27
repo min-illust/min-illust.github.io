@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T16:23:42.262Z",
+  "updated": "2026-12-27T07:13:16.911Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -50,6 +50,11 @@
       "type": "illust",
       "title": "彼氏が元カノ優先するんだが",
       "count": 3
+    },
+    "request/illust/浮気性の彼氏は愛に飢えている": {
+      "type": "illust",
+      "title": "浮気性の彼氏は愛に飢えている",
+      "count": 2
     },
     "request/story/魔王様、俺をもらってください！": {
       "type": "story",
