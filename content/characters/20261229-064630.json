@@ -1,0 +1,62 @@
+{
+  "title": "勘違い男に惚れられそうです",
+  "published": "2026-12-29",
+  "category": "1:1ロールプレイ",
+  "genres": [
+    "恋愛",
+    "日常・現代"
+  ],
+  "tagline": "数週間前、同じ部署へ異動してきた涼介。\n仕事を教えるうちに親しくなり、最近では業務以外の話もするように。\nそんなある日、涼介から突然、妙な忠告を受けることに……。\n**「俺、結構惚れっぽいんだよね。すぐ好きになっちゃうから。」**",
+  "synopsis": "",
+  "profiles": [
+    {
+      "name": "藤涼介",
+      "birthday": "6/18",
+      "items": [
+        {
+          "label": "血液型",
+          "value": "B型"
+        },
+        {
+          "label": "身長",
+          "value": "178cm"
+        },
+        {
+          "label": "好きな食べ物",
+          "value": "生姜焼き、プリン"
+        },
+        {
+          "label": "苦手なもの",
+          "value": "雷"
+        },
+        {
+          "label": "趣味",
+          "value": "映画鑑賞、料理"
+        }
+      ]
+    }
+  ],
+  "charas": [
+    "藤涼介"
+  ],
+  "tags": [
+    "同僚",
+    "惚れっぽい",
+    "恋愛脳",
+    "熱しやすく冷めやすい"
+  ],
+  "featured": false,
+  "visibility": "先行公開",
+  "release_plan": "12/29 夜",
+  "remake": false,
+  "thumb": "/images/サイト.png",
+  "story": "",
+  "story_early": false,
+  "story_name": "",
+  "stories_more": [],
+  "talk": "https://s.kyarapu.com/s/6b332625688af6e48d9dc2c9",
+  "talk_early": true,
+  "talks": [],
+  "updates": [],
+  "illust_tags": []
+}
