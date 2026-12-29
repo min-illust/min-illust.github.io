@@ -369,6 +369,9 @@ for (const w of works) {
     releasePlan: String(raw.visibility || "").trim() === "先行公開" ? String(raw.release_plan || "").trim() : "",
     // 先行公開するのはどれか：ストーリー・各トークのチェック。どれにもチェックがなければ全部が先行公開
     earlyStory: stories.some((x) => x.early),
+    // 紹介動画（YouTube）・テーマ曲（Suno）：作品ページでその場で再生する
+    video: await (async () => { const m = await parseMedia(String(raw.intro_video || "").trim()); return m && m.type === "youtube" ? { id: m.id, vertical: m.vertical, thumb: m.thumb } : null; })(),
+    song: await (async () => { const m = await parseMedia(String(raw.theme_song || "").trim()); return m && m.type === "suno" ? { id: m.id, url: m.url } : null; })(),
     remake: !!raw.remake,
     published: day(raw.published),
     thumb: await charaThumb(raw.thumb),

@@ -297,6 +297,21 @@
   .foldbox:not(.open) .fold-more{display:none!important}
   .foldbtn{margin-top:4px;font-size:11px;font-weight:900;color:var(--red);padding:0;background:none;border:0;cursor:pointer}
   .news .foldbtn{color:var(--ink)}
+  /* 紹介動画・テーマ曲 */
+  .media{display:grid;gap:8px;margin-top:12px}
+  .mplay{position:relative;display:block;width:100%;padding:0;border:2px solid var(--ink,#141312);background:#000;cursor:pointer;color:#fff;font:inherit;text-align:left;text-decoration:none}
+  .mplay.vid{aspect-ratio:16/9;overflow:hidden}.mplay.vid.v{aspect-ratio:9/16;max-width:240px;margin:0 auto}
+  .mplay.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  .mplay .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .mplay .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:12px;font-weight:900;letter-spacing:.05em}
+  .mplay.song{display:flex;align-items:center;gap:10px;background:var(--paper,#f1ebdd);color:var(--ink,#141312);padding:8px;font-weight:900;font-size:14px}
+  .mplay.song .ic{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:18px}
+  .mplay.song small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6b655a;font-weight:700}
+  .mframe{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink,#141312);background:#000}
+  .mframe.v{aspect-ratio:9/16;max-width:240px;margin:0 auto}.mframe.suno{aspect-ratio:auto;height:240px;background:var(--paper,#f1ebdd)}
+  .mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vmk{position:absolute;right:6px;bottom:6px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;line-height:1;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.45);z-index:2}
+  .row .vmk{right:auto;left:34px;bottom:auto;top:calc(50% + 14px);width:20px;height:20px;font-size:11px}
   .sh-date{font-family:"Space Mono",monospace;font-size:11px;color:#6b655a;margin-top:10px}
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btns .btn.story:nth-last-child(n+3),.btns .btn.story:nth-last-child(n+3)~.btn.story{flex:1 1 calc(50% - 4px);font-size:16px}
   .btn{
@@ -573,6 +588,15 @@ const onlyLabel=c=>isEarly(c)?`${earlyKinds(c)}先行公開`:"限定";
 const onlyLabelLong=c=>isEarly(c)?(earlyWhat(c)?`${earlyWhat(c)} 先行公開`:"先行公開"):"限定";
 const earlyMark=(c,on)=>isEarly(c)&&earlyPick(c)&&on?`<span class="btn-early">先行公開</span>`:"";
 // 🔒 サイト限定・⏩ 先行公開のアイコン（文字は出さない）
+// 紹介動画・テーマ曲：押したらその場で再生（勝手に音は鳴らさない）
+const mediaHTML=c=>{if(!c.video&&!c.song)return "";
+  const v=c.video?`<button class="mplay vid${c.video.vertical?" v":""}" data-embed="https://www.youtube-nocookie.com/embed/${esc(c.video.id)}?autoplay=1&rel=0&playsinline=1" data-kind="${c.video.vertical?"v":"yt"}"><img src="${esc(c.video.thumb)}" alt="" loading="lazy"><span class="pl">▶</span><span class="cap">紹介動画を再生</span></button>`:"";
+  const s=c.song?(c.song.id?`<button class="mplay song" data-embed="https://suno.com/embed/${esc(c.song.id)}" data-kind="suno"><span class="ic">♪</span><span>テーマ曲を聴く<small>THEME SONG</small></span></button>`:`<a class="mplay song" href="${esc(c.song.url)}" target="_blank" rel="noopener"><span class="ic">♪</span><span>テーマ曲を聴く ↗<small>SUNO</small></span></a>`):"";
+  return `<div class="media">${v}${s}</div>`};
+document.addEventListener("click",e=>{const b=e.target.closest(".mplay[data-embed]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const f=document.createElement("div");f.className="mframe "+b.dataset.kind;
+  const i=document.createElement("iframe");i.src=b.dataset.embed;i.title=b.dataset.kind==="suno"?"テーマ曲":"紹介動画";
+  i.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";i.allowFullscreen=true;f.appendChild(i);b.replaceWith(f)},true);
 const lkIcon=c=>isOnly(c)?`<span class="lk" title="${isEarly(c)?esc(onlyLabelLong(c)):"このサイト限定"}">${isEarly(c)?"⏩":"🔒"}</span>`:"";
 (function onlyParts(){
   if(characters.some(c=>isOnly(c)))return;
@@ -685,7 +709,7 @@ function render(){
   if(state.tag) document.getElementById("tagOff").onclick=()=>setTag("");
   document.getElementById("count").textContent=`${arr.length} / ${characters.length} CHARA`;
   if(!arr.length){box.innerHTML=`<p class="empty"><b>NO HIT</b>条件に合うキャラがいません</p>`;return}
-  const badge=c=>{const s=status(c);return lkIcon(c)+(c.remake?`<span class="mini rmk">リメイク予定</span>`:"")+(hasBday(c)?`<span class="cake" title="今日が誕生日">🎂</span>`:"")+marks(c).map(m=>`<span class="mini ${m}">${m==="new"?"NEW":"UP"}</span>`).join("")};
+  const badge=c=>{const s=status(c);return lkIcon(c)+(c.remake?`<span class="mini rmk">リメイク予定</span>`:"")+(hasBday(c)?`<span class="cake" title="今日が誕生日">🎂</span>`:"")+(c.video?`<span class="vmk" title="紹介動画あり">🎬</span>`:"")+marks(c).map(m=>`<span class="mini ${m}">${m==="new"?"NEW":"UP"}</span>`).join("")};
   if(state.view==="grid"){
     box.innerHTML=`<div class="grid">${arr.map(c=>`
       <button class="cell" data-id="${esc(c.id)}">
@@ -819,6 +843,7 @@ function detailHTML(c,all,solo){
     ${profilesHTML(c)}
     <div class="tags">${(c.tags||[]).map(t=>`<button class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
     <p class="sh-date">RELEASE ${dot(c.published)}${lu?` / UPDATE ${dot(lu)}`:""}</p>
+    ${mediaHTML(c)}
     <div class="btns">
       ${stories.length===1?`<a class="btn story" href="${esc(stories[0].url)}" target="_blank" rel="noopener">${earlyMark(c,stories[0].early)}STORY<small>ストーリー</small></a>`:""}
       ${stories.length>1?stories.map(t=>`<a class="btn story" href="${esc(t.url)}" target="_blank" rel="noopener">${earlyMark(c,t.early)}STORY<small>${esc(storyName(c,t))}</small></a>`).join(""):""}
