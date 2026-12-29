@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:13:16.911Z",
+  "updated": "2026-12-29T09:33:27.985Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -61,6 +61,11 @@
       "title": "魔王様、俺をもらってください！",
       "count": 2
     },
+    "request/illust/魔王様、俺をもらってください！": {
+      "type": "illust",
+      "title": "魔王様、俺をもらってください！",
+      "count": 2
+    },
     "request/illust/極道一家鷹峰三兄弟": {
       "type": "illust",
       "title": "極道一家鷹峰三兄弟",
@@ -79,11 +84,6 @@
     "request/illust/今ちょっと時間ある？": {
       "type": "illust",
       "title": "今ちょっと時間ある？",
-      "count": 1
-    },
-    "request/illust/魔王様、俺をもらってください！": {
-      "type": "illust",
-      "title": "魔王様、俺をもらってください！",
       "count": 1
     },
     "request/story/どっちもどっち。": {
