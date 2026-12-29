@@ -46,8 +46,8 @@
     "熱しやすく冷めやすい"
   ],
   "featured": false,
-  "visibility": "先行公開",
-  "release_plan": "12/29 夜",
+  "visibility": "通常",
+  "release_plan": "",
   "remake": false,
   "thumb": "/images/サイト.png",
   "intro_video": "",
@@ -57,7 +57,7 @@
   "story_name": "",
   "stories_more": [],
   "talk": "https://s.kyarapu.com/s/6b332625688af6e48d9dc2c9",
-  "talk_early": true,
+  "talk_early": false,
   "talks": [],
   "updates": [],
   "illust_tags": []
