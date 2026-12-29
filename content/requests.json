@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T09:33:27.985Z",
+  "updated": "2026-12-29T17:59:57.806Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -75,6 +75,11 @@
       "type": "talk",
       "title": "あの子と彼氏と彼氏の弟",
       "count": 2
+    },
+    "request/illust/勘違い男に惚れられそうです": {
+      "type": "illust",
+      "title": "勘違い男に惚れられそうです",
+      "count": 1
     },
     "request/illust/遊び人の彼が私に本気になったら": {
       "type": "illust",
