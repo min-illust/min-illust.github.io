@@ -1,0 +1,4 @@
+_site/
+_r2/
+.cache/
+node_modules/

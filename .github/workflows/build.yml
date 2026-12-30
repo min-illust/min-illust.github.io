@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: .cache
           key: img-${{ github.run_id }}
@@ -34,6 +34,24 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # キャラぷ用素材：素材ページ（/sozai/）と、R2に上げる画像（_r2/）を作る
+      - run: node scripts/sozai.mjs
+      # 素材の画像を R2（https://k.minillust.com/）に上げる。受け付け係（Worker）の合言葉がなければ飛ばす
+      - name: 素材の画像をR2に上げる
+        env:
+          UPLOAD_KEY: ${{ secrets.UPLOAD_KEY }}
+        run: |
+          if [ -z "$UPLOAD_KEY" ]; then echo "合言葉（UPLOAD_KEY）がまだないので飛ばします"; exit 0; fi
+          cd _r2; n=0; s=0
+          while IFS= read -r f; do
+            f="${f#./}"
+            md5=$(md5sum "$f" | cut -d' ' -f1)
+            # すでに同じ画像が上がっていれば飛ばす
+            if curl -sfI "https://k.minillust.com/$f" | tr -d '\r' | grep -qi "etag:.*$md5"; then s=$((s+1)); continue; fi
+            curl -sf -X PUT -H "X-Key: $UPLOAD_KEY" -H "Content-Type: image/webp" --data-binary "@$f" "https://up.minillust.com/$f" >/dev/null || { echo "::error::$f を上げられませんでした"; exit 1; }
+            n=$((n+1))
+          done < <(find . -type f -name '*.webp')
+          echo "R2に上げた画像：$n 枚（変わっていない画像：$s 枚）"
       # 管理画面の「コラボ相手のキャラ名」の候補を最新にしておく（変わったときだけ保存。保存しても作り直しは起きない）
       - run: |
           if ! git diff --quiet -- content/chara_names.json || [ -n "$(git status --porcelain content/chara_names.json)" ]; then

@@ -1,0 +1,65 @@
+{
+  "title": "面倒な男ほどよく懐く",
+  "code": "m",
+  "charas": [
+    {
+      "name": "夏坂律希",
+      "code": "ritsuki",
+      "items": [
+        {
+          "name": "ストーリー導入",
+          "code": "intro",
+          "kind": "スチル",
+          "when": "律希が料理を勧めてくる時",
+          "image": "/sozai-src/律希-導入_3.webp",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "name": "吉瀬岳人",
+      "code": "gakuto",
+      "items": [
+        {
+          "name": "ストーリー導入",
+          "code": "intro",
+          "kind": "スチル",
+          "when": "岳人が甘えた顔でこちらをみる時",
+          "image": "/sozai-src/岳人_甘える.webp",
+          "memo": ""
+        },
+        {
+          "name": "律希ストーリー導入",
+          "code": "rintro",
+          "kind": "スチル",
+          "when": "",
+          "image": "/sozai-src/律希_スマホを見る_2.webp",
+          "memo": ""
+        },
+        {
+          "name": "導入",
+          "code": "rrintro",
+          "kind": "スチル",
+          "when": "",
+          "image": "/sozai-src/律希_問いかけ_3.webp",
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "name": "MENU",
+      "code": "menu",
+      "items": [
+        {
+          "name": "setlist",
+          "code": "setlist",
+          "kind": "その他",
+          "when": "",
+          "image": "/sozai-src/フリー_01.webp",
+          "memo": ""
+        }
+      ]
+    }
+  ],
+  "memo": ""
+}

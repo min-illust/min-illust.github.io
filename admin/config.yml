@@ -264,6 +264,68 @@ collections:
         hint: "CREATIVE LOGの作品名がこの作品名と違うときだけ。キャラぷのURLか作品名が一致するイラストは自動で並びます"
 
   # ── サイト設定 ──
+  - name: sozai
+    label: キャラぷ用素材
+    label_singular: 作品
+    folder: content/sozai
+    media_folder: /sozai-src
+    public_folder: /sozai-src
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{code}}"
+    summary: "{{title}}（{{code}}）"
+    fields:
+      - { name: title, label: 作品名, widget: string }
+      - name: code
+        label: 作品の呼び名（英字の小文字だけ・URLに入ります。例：tkm、kuzu）
+        widget: string
+        pattern: ['^[a-z]{1,12}$', "英字の小文字だけで入れてください（数字・記号・大文字はNG）"]
+        hint: "短いほどURLが短くなります。あとから変えるとURLが変わるので、決めたら変えないでください"
+      - name: charas
+        label: キャラ
+        label_singular: キャラ
+        widget: list
+        summary: "{{fields.name}}（{{fields.code}}）"
+        fields:
+          - { name: name, label: キャラ名, widget: string }
+          - name: code
+            label: キャラの呼び名（英字の小文字だけ。例：nagi。1人だけの作品なら空でOK）
+            widget: string
+            required: false
+            pattern: ['^$|^[a-z]{1,12}$', "英字の小文字だけで入れてください（数字・記号・大文字はNG）"]
+            hint: "URLは「作品の呼び名/キャラの呼び名-素材の呼び名.webp」になります。空なら「作品の呼び名/素材の呼び名.webp」"
+          - name: items
+            label: 素材（表情・スチル）
+            label_singular: 素材
+            widget: list
+            summary: "{{fields.kind}}｜{{fields.name}}（{{fields.code}}）"
+            fields:
+              - { name: name, label: 名前（例：笑顔、照れ、スチル 告白）, widget: string }
+              - name: code
+                label: 素材の呼び名（英字の小文字だけ。例：smile、shy、kokuhaku）
+                widget: string
+                pattern: ['^[a-z]{1,16}$', "英字の小文字だけで入れてください（数字・記号・大文字はNG）"]
+                hint: "数字は低いモデルが書き間違えやすいので使えません。同じ呼び名のまま画像を差し替えればURLは変わりません"
+              - { name: kind, label: 種類, widget: select, options: [表情, スチル, その他], default: 表情 }
+              - { name: when, label: どんなときに出すか（例：嬉しいとき・褒められたとき）, widget: string, required: false, hint: "プロンプト用の文に「〇〇：![](URL)」の形で入ります。空なら名前が入ります" }
+              - name: image
+                label: 画像（保存する前に自動でWebP・長い辺1200pxに軽くなります）
+                widget: image
+                choose_url: false
+                media_libraries:
+                  default:
+                    config:
+                      slugify_filename: true
+                      transformations:
+                        raster_image:
+                          format: webp
+                          quality: 85
+                          width: 1200
+                          height: 1200
+              - { name: memo, label: メモ（自分用・プロンプトには入りません）, widget: string, required: false }
+      - { name: memo, label: メモ（自分用・任意）, widget: text, required: false }
+
   - name: settings
     label: サイト設定
     editor: { preview: false }
