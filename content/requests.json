@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:59:57.806Z",
+  "updated": "2026-12-30T06:23:02.480Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
@@ -46,6 +46,11 @@
       "title": "まともな奴いないの？",
       "count": 4
     },
+    "request/illust/極道一家鷹峰三兄弟": {
+      "type": "illust",
+      "title": "極道一家鷹峰三兄弟",
+      "count": 3
+    },
     "request/illust/彼氏が元カノ優先するんだが": {
       "type": "illust",
       "title": "彼氏が元カノ優先するんだが",
@@ -64,11 +69,6 @@
     "request/illust/魔王様、俺をもらってください！": {
       "type": "illust",
       "title": "魔王様、俺をもらってください！",
-      "count": 2
-    },
-    "request/illust/極道一家鷹峰三兄弟": {
-      "type": "illust",
-      "title": "極道一家鷹峰三兄弟",
       "count": 2
     },
     "request/talk/あの子と彼氏と彼氏の弟": {
