@@ -48,7 +48,7 @@ jobs:
             md5=$(md5sum "$f" | cut -d' ' -f1)
             # すでに同じ画像が上がっていれば飛ばす
             if curl -sfI "https://k.minillust.com/$f" | tr -d '\r' | grep -qi "etag:.*$md5"; then s=$((s+1)); continue; fi
-            curl -sf -X PUT -H "X-Key: $UPLOAD_KEY" -H "Content-Type: image/webp" --data-binary "@$f" "https://up.minillust.com/$f" >/dev/null || { echo "::error::$f を上げられませんでした"; exit 1; }
+            curl -sf -X PUT -H "X-Key: $UPLOAD_KEY" -H "Content-Type: image/webp" --data-binary "@$f" "https://minillust-up.sum-hoods7b.workers.dev/$f" >/dev/null || { echo "::error::$f を上げられませんでした"; exit 1; }
             n=$((n+1))
           done < <(find . -type f -name '*.webp')
           echo "R2に上げた画像：$n 枚（変わっていない画像：$s 枚）"
