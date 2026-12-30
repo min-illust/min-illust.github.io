@@ -307,6 +307,12 @@
   .mplay.song{display:flex;align-items:center;gap:10px;background:var(--paper,#f1ebdd);color:var(--ink,#141312);padding:8px;font-weight:900;font-size:14px}
   .mplay.song .ic{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:18px}
   .mplay.song small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6b655a;font-weight:700}
+  .mvid{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink,#141312);background:#000;overflow:hidden}
+  .mvid.v{aspect-ratio:9/16;max-width:240px;margin:0 auto}
+  .mvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .mvid .mvbtn{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;color:#fff;font:inherit}
+  .mvid .mvbtn .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .mvid .mvbtn .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:12px;font-weight:900;letter-spacing:.05em;text-align:left}
   .mframe{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink,#141312);background:#000}
   .mframe.v{aspect-ratio:9/16;max-width:240px;margin:0 auto}.mframe.suno{aspect-ratio:auto;height:240px;background:var(--paper,#f1ebdd)}
   .mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -590,9 +596,15 @@ const earlyMark=(c,on)=>isEarly(c)&&earlyPick(c)&&on?`<span class="btn-early">�
 // 🔒 サイト限定・⏩ 先行公開のアイコン（文字は出さない）
 // 紹介動画・テーマ曲：押したらその場で再生（勝手に音は鳴らさない）
 const mediaHTML=c=>{if(!c.video&&!c.song)return "";
-  const v=c.video?`<button class="mplay vid${c.video.vertical?" v":""}" data-embed="https://www.youtube-nocookie.com/embed/${esc(c.video.id)}?autoplay=1&rel=0&playsinline=1" data-kind="${c.video.vertical?"v":"yt"}"><img src="${esc(c.video.thumb)}" alt="" loading="lazy"><span class="pl">▶</span><span class="cap">紹介動画を再生</span></button>`:"";
+  const v=c.video&&c.video.type==="file"?`<div class="mvid"><video preload="metadata" playsinline ${c.video.poster?`poster="${esc(c.video.poster)}"`:""} src="${esc(c.video.src)}${c.video.poster?"":"#t=0.1"}"></video><button class="mvbtn" aria-label="紹介動画を再生"><span class="pl">▶</span><span class="cap">紹介動画を再生</span></button></div>`
+    :c.video?`<button class="mplay vid${c.video.vertical?" v":""}" data-embed="https://www.youtube-nocookie.com/embed/${esc(c.video.id)}?autoplay=1&rel=0&playsinline=1" data-kind="${c.video.vertical?"v":"yt"}"><img src="${esc(c.video.thumb)}" alt="" loading="lazy"><span class="pl">▶</span><span class="cap">紹介動画を再生</span></button>`:"";
   const s=c.song?(c.song.id?`<button class="mplay song" data-embed="https://suno.com/embed/${esc(c.song.id)}" data-kind="suno"><span class="ic">♪</span><span>テーマ曲を聴く<small>THEME SONG</small></span></button>`:`<a class="mplay song" href="${esc(c.song.url)}" target="_blank" rel="noopener"><span class="ic">♪</span><span>テーマ曲を聴く ↗<small>SUNO</small></span></a>`):"";
   return `<div class="media">${v}${s}</div>`};
+// R2の動画：縦横を動画に合わせて、押したら再生
+document.addEventListener("loadedmetadata",e=>{const v=e.target;if(!(v instanceof HTMLVideoElement)||!v.closest(".mvid"))return;
+  if(v.videoHeight>v.videoWidth)v.closest(".mvid").classList.add("v")},true);
+document.addEventListener("click",e=>{const b=e.target.closest(".mvbtn");if(!b)return;e.preventDefault();e.stopPropagation();
+  const w=b.closest(".mvid"),v=w.querySelector("video");if(v.src.includes("#t="))v.currentTime=0;v.controls=true;w.classList.add("on");b.remove();v.play().catch(()=>{})},true);
 document.addEventListener("click",e=>{const b=e.target.closest(".mplay[data-embed]");if(!b)return;e.preventDefault();e.stopPropagation();
   const f=document.createElement("div");f.className="mframe "+b.dataset.kind;
   const i=document.createElement("iframe");i.src=b.dataset.embed;i.title=b.dataset.kind==="suno"?"テーマ曲":"紹介動画";

@@ -370,7 +370,16 @@ for (const w of works) {
     // 先行公開するのはどれか：ストーリー・各トークのチェック。どれにもチェックがなければ全部が先行公開
     earlyStory: stories.some((x) => x.early),
     // 紹介動画（YouTube）・テーマ曲（Suno）：作品ページでその場で再生する
-    video: await (async () => { const m = await parseMedia(String(raw.intro_video || "").trim()); return m && m.type === "youtube" ? { id: m.id, vertical: m.vertical, thumb: m.thumb } : null; })(),
+    video: await (async () => {
+      const u = String(raw.intro_video || "").trim();
+      // R2に置いた動画ファイル（チャンネル名などが出ない）
+      if (/^https:\/\/k\.minillust\.com\/.+\.(mp4|webm|mov|m4v)$/i.test(u)) {
+        const p = raw.intro_video_poster ? await processImage(raw.intro_video_poster) : null;
+        return { type: "file", src: u, poster: p ? p.src : "" };
+      }
+      const m = await parseMedia(u);
+      return m && m.type === "youtube" ? { type: "youtube", id: m.id, vertical: m.vertical, thumb: m.thumb } : null;
+    })(),
     song: await (async () => { const m = await parseMedia(String(raw.theme_song || "").trim()); return m && m.type === "suno" ? { id: m.id, url: m.url } : null; })(),
     remake: !!raw.remake,
     published: day(raw.published),

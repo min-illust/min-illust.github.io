@@ -195,11 +195,12 @@ collections:
       - { name: remake, label: リメイク予定（「リメイク予定」の印が付きます）, widget: boolean, default: false, required: false }
       - { name: thumb, label: サムネ（顔のイラスト・正方形に自動で切り抜き）, widget: image, choose_url: false, required: false }
       - name: intro_video
-        label: 紹介動画のURL（YouTube・任意・限定公開もOK）
+        label: 紹介動画のURL（R2の動画 https://k.minillust.com/v/〜.mp4 か YouTube・任意）
         widget: string
         required: false
-        pattern: ['^$|^https://(www\.|m\.)?(youtube\.com|youtu\.be)/', "YouTubeのURL（https://youtube.com/〜 か https://youtu.be/〜）を入れてください"]
-        hint: "作品ページで、押すとその場で再生されます（勝手に音は鳴りません）。ショートもOK。YouTubeの「埋め込みを許可」をオンにしておいてください"
+        pattern: ['^$|^https://(www\.|m\.)?(youtube\.com|youtu\.be)/|^https://k\.minillust\.com/.+\.(mp4|webm|mov|m4v)$', "R2の動画（https://k.minillust.com/〜.mp4）か、YouTubeのURLを入れてください"]
+        hint: "おすすめはR2：Cloudflareの minillust-k に動画を上げて（フォルダは v）、そのURLを貼ります。チャンネル名などは出ません。押すとその場で再生（勝手に音は鳴りません）。縦・横は自動で合わせます"
+      - { name: intro_video_poster, label: 紹介動画の再生前の画像（任意・空なら動画の最初のコマ）, widget: image, required: false, choose_url: false }
       - name: theme_song
         label: テーマ曲のURL（Suno・任意）
         widget: string
