@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Min. 管理画面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e0e;--paper:#f1ebdd;--red:#e5281e;--yellow:#f5d90a;--muted:#8a8475;--line:#2c2a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"Zen Kaku Gothic New",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+header{padding:20px 16px 12px;border-bottom:3px solid var(--red);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.brand{font-family:Anton,sans-serif;font-size:30px;line-height:1;letter-spacing:.02em}
+.brand small{display:block;font-family:"Zen Kaku Gothic New";font-size:11px;color:var(--yellow);letter-spacing:.12em;margin-top:5px}
+.built{font-family:"Space Mono",monospace;font-size:10px;color:var(--muted);text-align:right}
+main{max-width:980px;margin:0 auto;padding:16px 16px 64px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:22px;margin:30px 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2 small{font-family:"Zen Kaku Gothic New";font-size:12px;color:var(--yellow)}
+h2 .n{font-family:"Space Mono",monospace;font-size:12px;background:var(--red);color:#fff;padding:1px 7px;border-radius:999px}
+/* メニュー */
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;background:var(--paper);color:var(--ink);text-decoration:none;padding:12px 12px 11px;box-shadow:4px 4px 0 var(--red);min-height:84px;transition:transform .1s}
+.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
+.tile .ic{font-size:20px;line-height:1}
+.tile b{font-size:15px;font-weight:900}
+.tile span{font-size:11px;color:#5b564c;line-height:1.4}
+.tile.main{background:var(--yellow)}
+.tile.sub{background:#1b1a18;color:var(--paper);box-shadow:4px 4px 0 #3b3934}.tile.sub span{color:var(--muted)}
+/* 作品カード */
+.works{display:grid;gap:10px}
+.w{display:flex;gap:12px;background:var(--paper);color:var(--ink);padding:9px;box-shadow:3px 3px 0 var(--red);align-items:center}
+.w img,.w .noimg{width:62px;height:62px;object-fit:cover;border:2px solid var(--ink);flex:0 0 auto;background:#ddd6c6}
+.w .body{flex:1;min-width:0}
+.w b{display:block;font-size:14px;line-height:1.35}
+.w .tag{display:inline-block;font-size:10px;font-weight:900;padding:1px 7px;margin:3px 4px 0 0;border:1.5px solid var(--ink)}
+.tag.hidden{background:var(--ink);color:var(--paper)}.tag.early{background:var(--yellow)}.tag.only{background:#fff}.tag.rmk{background:#ddd6c6}
+.w small{display:block;font-size:11px;color:#5b564c;margin-top:3px}
+.w .acts{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.done{background:var(--red);border-color:var(--red);color:#fff}
+.btn.lt{border-color:var(--paper);color:var(--paper)}
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:#1b1a18}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left}
+th{font-size:11px;color:var(--muted);font-weight:700}
+td.n{text-align:center;font-family:"Space Mono",monospace}td.n b{color:var(--yellow);font-size:14px}td.n i{opacity:.3;font-style:normal}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0}
+.ok{font-size:13px;color:#5fd07d;font-weight:700}
+.warn{background:#3a1512;border:2px solid var(--red);padding:8px 12px;font-size:12px;line-height:1.7}
+details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:700}
+.list li{font-size:13px;line-height:1.8}
+.err{color:var(--red);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Min. ADMIN<small>管理画面のホーム</small></div>
+  <div class="built" id="built">読み込み中…</div>
+</header>
+<main>
+
+<h2>EDIT<small>内容を編集する</small></h2>
+<div class="menu">
+  <a class="tile main" href="https://min-illust.netlify.app/admin/edit/#/collections/posts/new"><span class="ic">✏️</span><b>イラストを投稿</b><span>CREATIVE LOGに新しく載せる</span></a>
+  <a class="tile" href="https://min-illust.netlify.app/admin/edit/#/collections/posts"><span class="ic">🖼</span><b>投稿の一覧</b><span>前の投稿を直す</span></a>
+  <a class="tile" href="https://min-illust.netlify.app/admin/edit/#/collections/characters"><span class="ic">💬</span><b>キャラ（作品）</b><span>キャラぷの作品・公開の範囲・紹介動画</span></a>
+  <a class="tile" href="https://min-illust.netlify.app/admin/edit/#/collections/sozai"><span class="ic">🎭</span><b>キャラぷ用素材</b><span>表情・スチルを登録</span></a>
+  <a class="tile" href="https://min-illust.netlify.app/admin/edit/#/collections/settings/entries/schedule"><span class="ic">📅</span><b>今後の予定</b><span>TOPのCOMING SOON</span></a>
+  <a class="tile" href="https://min-illust.netlify.app/admin/edit/#/collections/settings"><span class="ic">⚙️</span><b>サイト設定</b><span>カテゴリ・オリジナルの表紙など</span></a>
+</div>
+
+<h2>TOOLS<small>そのほか</small></h2>
+<div class="menu">
+  <a class="tile main" href="upload/"><span class="ic">🎬</span><b>動画を上げる</b><span>紹介動画などをR2へ・URLをコピー</span></a>
+  <a class="tile" href="text/"><span class="ic">📝</span><b>キャラぷ文章メーカー</b><span>リンク文・更新のお知らせ文</span></a>
+  <a class="tile" href="sabun/"><span class="ic">🏷</span><b>差分の表示内容</b><span>画像登録用の「内容」をコピー</span></a>
+  <a class="tile sub" href="../sozai/" target="_blank" rel="noopener"><span class="ic">📋</span><b>素材の一覧</b><span>URL・プロンプト用の文をコピー</span></a>
+  <a class="tile sub" href="../chara/" target="_blank" rel="noopener"><span class="ic">👀</span><b>キャラ一覧を見る</b><span>公開中のサイト</span></a>
+  <a class="tile sub" href="../" target="_blank" rel="noopener"><span class="ic">📖</span><b>CREATIVE LOGを見る</b><span>公開中のサイト</span></a>
+  <a class="tile sub" href="../tool/" target="_blank" rel="noopener"><span class="ic">🖋</span><b>サインを入れる</b><span>透かしツール</span></a>
+</div>
+
+<h2>SPECIAL<small>非表示・先行公開・サイト限定の作品</small><span class="n" id="spN">…</span></h2>
+<div class="works" id="special"><p class="note">読み込み中…</p></div>
+<p class="note">非表示の作品は、URLを知っている人だけが見られます。公開するときは「キャラ（作品）」で公開の範囲を変えて、公開日を実際に公開する日にしてください。</p>
+
+<h2>REQUEST<small>リクエストの数</small></h2>
+<div id="req"><p class="note">読み込み中…</p></div>
+
+<h2>CHECK<small>直すところ</small></h2>
+<div id="chk"><p class="note">読み込み中…</p></div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const jst=d=>new Date(d).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/60000);return m<1?"たった今":m<60?m+"分前":m<1440?Math.floor(m/60)+"時間前":Math.floor(m/1440)+"日前"};
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copy)}catch{const a=document.createElement("textarea");a.value=b.dataset.copy;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  const o=b.textContent;b.classList.add("done");b.textContent="コピーしました";setTimeout(()=>{b.classList.remove("done");b.textContent=o},1400)});
+
+fetch("../check/data.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  $("built").innerHTML=`サイトの更新：${esc(jst(d.built))}<br>（${esc(ago(d.built))}）`;
+  // 特別な公開の作品
+  $("spN").textContent=d.special.length;
+  const cls={"非表示":"hidden","先行公開":"early","サイト限定":"only"};
+  $("special").innerHTML=d.special.length?d.special.map(c=>`<div class="w">
+    ${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:`<span class="noimg"></span>`}
+    <div class="body"><b>${esc(c.title)}</b>
+      <span class="tag ${cls[c.visibility]||""}">${esc(c.part||"")}${esc(c.visibility)}</span>${c.remake?`<span class="tag rmk">リメイク予定</span>`:""}
+      <small>公開日 ${esc(c.published)}${c.releasePlan?`・${esc(c.releasePlan)} 一般公開予定`:""}</small></div>
+    <div class="acts"><a class="btn fill" href="${esc(c.url)}" target="_blank" rel="noopener">開く</a><button class="btn" data-copy="${esc(c.url)}">URLをコピー</button></div></div>`).join(""):`<p class="ok">なし（全部「通常」です）</p>`;
+  // リクエスト
+  const cell=n=>n?`<b>${n}</b>`:`<i>0</i>`;
+  $("req").innerHTML=!d.requests?`<p class="note">まだ集計していません。</p>`:d.requests.rows.length?`<table><tr><th>作品</th><th>ストーリー版</th><th>トーク版</th><th>イラスト</th></tr>${d.requests.rows.map(r=>`<tr><td>${esc(r.title)}</td><td class="n">${cell(r.story)}</td><td class="n">${cell(r.talk)}</td><td class="n">${cell(r.illust)}</td></tr>`).join("")}</table>
+    <p class="note">押した人の数です（同じ人が何度押しても1回）。数が最後に変わったのは ${esc(jst(d.requests.updated))}。<br>最後に確認した時刻：<b id="reqChk">読み込み中…</b>（だいたい1時間ごと）　<a class="btn lt" href="https://github.com/min-illust/min-illust.github.io/actions/workflows/requests.yml" target="_blank" rel="noopener">今すぐ確認する</a></p>`:`<p class="ok">まだリクエストはありません</p>`;
+  if(d.requests&&d.requests.rows.length)fetch("https://api.github.com/repos/min-illust/min-illust.github.io/actions/workflows/requests.yml/runs?per_page=10").then(r=>r.json()).then(j=>{const r=(j.workflow_runs||[]).find(x=>x.status==="completed"&&x.conclusion==="success");$("reqChk").textContent=r?`${jst(r.updated_at)}（${ago(r.updated_at)}）`:"まだありません"}).catch(()=>{$("reqChk").textContent="読み込めませんでした"});
+  // 直すところ
+  const un=d.unmatched,no=d.noIllust;
+  $("chk").innerHTML=(un.length?`<div class="warn"><b>作品に結びついていないイラスト投稿が ${un.length} 件あります</b><ul class="list">${un.map(p=>`<li>${esc(p.date)}「${esc(p.label)}」：入力した作品名「${esc(p.name)}」${p.suggest?` → もしかして「${esc(p.suggest)}」？`:""}</li>`).join("")}</ul>投稿の「キャラぷの作品」を一覧から選び直してください。</div>`:`<p class="ok">イラスト投稿はすべて作品に結びついています</p>`)
+    +`<details><summary>イラストがまだない作品（${no.length}件）</summary><ul class="list">${no.map(c=>`<li>${esc(c.published)}　${esc(c.title)}</li>`).join("")||"<li>なし</li>"}</ul></details>`;
+}).catch(()=>{["special","req","chk"].forEach(id=>$(id).innerHTML=`<p class="err">読み込めませんでした。少し待って開き直してください（サイトの更新中かもしれません）。</p>`);$("built").textContent=""});
+</script>
+</body>
+</html>

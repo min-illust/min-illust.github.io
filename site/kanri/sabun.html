@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>差分の表示内容メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* キャラぷの画像登録用：名前を入れると、全差分の「内容」ができる（登録名はなし） */
+:root{--bg:#f4f3f7;--surface:#fff;--fg:#23202b;--muted:#6d687a;--line:#e2dfe9;--accent:#8a3f6a;--accent-soft:#f3e6ee;--done:#4f7a62;--done-soft:#e6f0ea;
+  --font-body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#17151c;--surface:#211e28;--fg:#ece9f2;--muted:#a39dae;--line:#34303d;--accent:#e08bb8;--accent-soft:#3a2533;--done:#8cc4a3;--done-soft:#1f3128;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:18px}
+.back{font-size:12px;color:var(--muted);text-decoration:none}
+h1{font-size:20px;margin:4px 0 0;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.namebar{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 240px;min-width:0}
+label,.lbl{font-size:12px;color:var(--muted);letter-spacing:.06em}
+input[type=text]{font:inherit;font-size:20px;font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--muted);padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.progress{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.num{font-family:var(--font-mono);color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.val{min-width:0;overflow-wrap:anywhere;user-select:all}
+.val.empty{color:var(--muted)}
+.copy{font:inherit;font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;min-width:72px}
+.copy:hover{background:var(--accent-soft)}
+.copy:disabled{opacity:.4;cursor:default}
+.copy.done{border-color:var(--done);color:var(--done);background:var(--done-soft)}
+.row.complete .num{color:var(--done)}
+.editor{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.editor p{margin:0;font-size:13px;color:var(--muted)}
+textarea{font-family:var(--font-body);font-size:14px;line-height:1.8;width:100%;min-height:420px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .15s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../">← 管理画面のホーム</a>
+    <h1>差分の表示内容メーカー</h1>
+    <p class="sub">キャラぷの画像登録用。名前を入れると、全差分の「内容」ができます。</p>
+  </header>
+  <section class="namebar">
+    <div class="field">
+      <label for="name">キャラの名前</label>
+      <input id="name" type="text" placeholder="例：紅夜" autocomplete="off">
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <span class="lbl">単語と名前の間</span>
+      <div class="seg" role="group" aria-label="単語と名前の間">
+        <button type="button" id="sepSpace" aria-pressed="true">スペース</button>
+        <button type="button" id="sepNone" aria-pressed="false">詰める</button>
+      </div>
+    </div>
+  </section>
+  <div class="toolbar">
+    <span class="progress" id="progress"></span>
+    <div class="actions">
+      <button type="button" class="btn" id="resetDone">コピー済みを解除</button>
+      <button type="button" class="btn" id="editBtn">単語リストを編集</button>
+    </div>
+  </div>
+  <section class="editor" id="editor" hidden>
+    <p>1行＝1差分です。上から順に 1, 2, 3… と番号が付きます。1つの差分に単語を複数入れるときは、スペースで区切ってください（例：挑発 意地悪 嘲笑う）。保存すると、この端末のブラウザに残ります。</p>
+    <textarea id="wordsArea" aria-label="単語リスト"></textarea>
+    <div class="actions">
+      <button type="button" class="btn primary" id="saveWords">保存</button>
+      <button type="button" class="btn" id="cancelWords">やめる</button>
+      <button type="button" class="btn" id="defaultWords">最初のリストに戻す</button>
+    </div>
+  </section>
+  <section class="list" id="list" aria-live="polite"></section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const DEFAULT_WORDS = ["平常時","微笑む","笑顔","不機嫌","悲しい 俯く","目に涙を浮かべる","驚く","困惑","焦る","照れる","照れて手で口元を隠す","照れて焦る","挑発 意地悪 嘲笑う","横顔","スマホ","寝転ぶ","寝顔","隣に座る","甘える","興奮","恍惚","期待","嫉妬","顔を覗き込む","至近距離","我慢","押し倒す","抱きしめる","頭を撫でる","見つめ合う","壁ドン","耳元で囁く","待ち合わせ","うたた寝"];
+const store = {
+  get(k, fb) { try { const v = localStorage.getItem("sabun:" + k); return v === null ? fb : JSON.parse(v); } catch (e) { return fb; } },
+  set(k, v) { try { localStorage.setItem("sabun:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const $ = id => document.getElementById(id);
+let words = store.get("words", null); if (!Array.isArray(words) || !words.length) words = DEFAULT_WORDS.slice();
+let sep = store.get("sep", " ");
+let done = store.get("done", {});
+const nameEl = $("name");
+nameEl.value = store.get("name", "");
+
+const content = i => words[i].trim().split(/\s+/).join(" ") + sep + nameEl.value.trim();
+
+function render() {
+  const has = nameEl.value.trim() !== "";
+  const list = $("list"); list.innerHTML = "";
+  words.forEach((w, i) => {
+    const row = document.createElement("div"); row.className = "row";
+    const num = document.createElement("span"); num.className = "num"; num.textContent = String(i + 1).padStart(2, "0");
+    const val = document.createElement("span"); val.className = "val" + (has ? "" : " empty");
+    val.textContent = has ? content(i) : w.trim().split(/\s+/).join(" ") + sep + "名前";
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "copy";
+    const isDone = has && done[i];
+    btn.classList.toggle("done", !!isDone); btn.textContent = isDone ? "コピー済" : "コピー"; btn.disabled = !has;
+    btn.addEventListener("click", () => copy(content(i), val, () => { done[i] = true; store.set("done", done); render(); }));
+    if (isDone) row.classList.add("complete");
+    row.append(num, val, btn); list.appendChild(row);
+  });
+  const finished = has ? words.filter((_, i) => done[i]).length : 0;
+  $("progress").textContent = has ? `コピー済み ${finished} / ${words.length}` : `差分 ${words.length} 件 ・ 名前を入れるとコピーできます`;
+}
+function copy(text, el, ok) {
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("選択しました。⌘C でコピーしてください"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { toast("コピーしました：" + text); ok(); }).catch(fallback);
+  else fallback();
+}
+let tt;
+function toast(msg, ms) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), ms || 1600); }
+
+nameEl.addEventListener("input", () => { store.set("name", nameEl.value); done = {}; store.set("done", done); render(); });
+function showSep() { $("sepSpace").setAttribute("aria-pressed", sep === " "); $("sepNone").setAttribute("aria-pressed", sep === ""); }
+function setSep(v) { if (v === sep) return; sep = v; store.set("sep", sep); showSep(); render(); }
+$("sepSpace").addEventListener("click", () => setSep(" "));
+$("sepNone").addEventListener("click", () => setSep(""));
+$("resetDone").addEventListener("click", () => { done = {}; store.set("done", done); render(); });
+$("editBtn").addEventListener("click", () => { $("wordsArea").value = words.join("\n"); $("editor").hidden = false; $("wordsArea").focus(); });
+$("cancelWords").addEventListener("click", () => { $("editor").hidden = true; });
+$("defaultWords").addEventListener("click", () => { $("wordsArea").value = DEFAULT_WORDS.join("\n"); });
+$("saveWords").addEventListener("click", () => {
+  const next = $("wordsArea").value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (!next.length) { toast("単語が1つもありません"); return; }
+  words = next; store.set("words", words); done = {}; store.set("done", done);
+  $("editor").hidden = true; render(); toast("単語リストを保存しました（" + words.length + "件）", 2400);
+});
+showSep(); render();
+</script>
+</body>
+</html>

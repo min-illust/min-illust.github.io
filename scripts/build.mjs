@@ -580,10 +580,15 @@ if (await exists(path.join(ROOT, "images"))) {
 await fs.mkdir(path.join(OUT, "tool"), { recursive: true });
 await fs.copyFile(path.join(ROOT, "site/tool.html"), path.join(OUT, "tool/index.html"));
 await fs.copyFile(path.join(ROOT, "site/sign.png"), path.join(OUT, "tool/sign.png"));
+// 管理画面のホーム（/kanri/）と道具：動画を上げる・文章メーカー・差分の表示内容
+for (const [src, dir] of [["index.html", ""], ["upload.html", "upload"], ["text.html", "text"], ["sabun.html", "sabun"]]) {
+  await fs.mkdir(path.join(OUT, "kanri", dir), { recursive: true });
+  await fs.copyFile(path.join(ROOT, "site/kanri", src), path.join(OUT, "kanri", dir, "index.html"));
+}
 
 // AI学習用クローラーへのお断り
 const aiBots = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "CCBot", "Google-Extended", "anthropic-ai", "ClaudeBot", "Claude-Web", "PerplexityBot", "Bytespider", "Applebot-Extended", "meta-externalagent", "FacebookBot", "cohere-ai", "Diffbot", "ImagesiftBot", "Omgilibot", "Timpibot", "img2dataset", "Amazonbot"];
-await fs.writeFile(path.join(OUT, "robots.txt"), aiBots.map((b) => `User-agent: ${b}\nDisallow: /`).join("\n\n") + `\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /images/\nDisallow: /check/\nDisallow: /tool/\nDisallow: /k/\nDisallow: /sozai/\nAllow: /\n`);
+await fs.writeFile(path.join(OUT, "robots.txt"), aiBots.map((b) => `User-agent: ${b}\nDisallow: /`).join("\n\n") + `\n\nUser-agent: *\nDisallow: /admin/\nDisallow: /images/\nDisallow: /check/\nDisallow: /tool/\nDisallow: /k/\nDisallow: /sozai/\nDisallow: /kanri/\nAllow: /\n`);
 await fs.writeFile(path.join(OUT, ".nojekyll"), "");
 await fs.writeFile(path.join(OUT, "404.html"), `<!doctype html><meta charset="utf-8"><title>ページが見つかりません</title><meta http-equiv="refresh" content="3;url=${BASE}/"><p style="font-family:sans-serif;padding:24px">ページが見つかりませんでした。トップに戻ります…</p>`);
 

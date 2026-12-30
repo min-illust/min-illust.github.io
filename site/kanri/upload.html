@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Min. 管理画面｜動画を上げる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e0e;--paper:#f1ebdd;--red:#e5281e;--yellow:#f5d90a;--muted:#8a8475;--line:#2c2a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"Zen Kaku Gothic New",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+header{padding:18px 16px 12px;border-bottom:3px solid var(--red)}
+.back{display:inline-block;font-size:12px;color:var(--muted);text-decoration:none;margin-bottom:8px}
+.brand{font-family:Anton,sans-serif;font-size:28px;line-height:1}.brand small{display:block;font-family:"Zen Kaku Gothic New";font-size:11px;color:var(--yellow);letter-spacing:.12em;margin-top:5px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:20px;margin:26px 0 8px}h2 small{font-family:"Zen Kaku Gothic New";font-size:12px;color:var(--yellow);margin-left:6px}
+.card{background:var(--paper);color:var(--ink);padding:14px;box-shadow:4px 4px 0 var(--red)}
+label{display:block;font-size:12px;font-weight:900;margin:10px 0 4px}
+label:first-child{margin-top:0}
+input[type=text],input[type=password],select{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .ext{flex:0 0 auto;font-family:"Space Mono",monospace;font-size:14px}
+.drop{display:block;border:2px dashed var(--ink);padding:22px 12px;text-align:center;cursor:pointer;background:#fff;font-weight:700;font-size:14px}
+.drop.on{background:var(--yellow)}
+.drop small{display:block;font-weight:500;font-size:11px;color:#5b564c;margin-top:4px}
+.hint{font-size:11px;color:#5b564c;margin-top:4px;line-height:1.6}
+.url{font-family:"Space Mono",monospace;font-size:12px;word-break:break-all;background:#fff;border:2px solid var(--ink);padding:7px 9px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-size:14px;font-weight:900;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn.big{width:100%;margin-top:14px;background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
+.btn.big:disabled{opacity:.4;cursor:default}
+.btn.s{font-size:11px;padding:4px 10px;background:transparent;color:var(--ink)}
+.btn.s.dark{background:var(--ink);color:var(--paper)}
+.btn.done{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.bar{height:10px;border:2px solid var(--ink);background:#fff;margin-top:12px;display:none}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.msg{font-size:13px;font-weight:700;margin-top:10px;line-height:1.6}.msg.err{color:var(--red)}
+.done-box{display:none;margin-top:14px;padding:12px;background:var(--yellow);border:2px solid var(--ink)}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:10px;align-items:center;background:#1b1a18;border:1px solid var(--line);padding:9px 10px}
+.item .nm{flex:1;min-width:0;font-family:"Space Mono",monospace;font-size:12px;word-break:break-all}
+.item .nm small{display:block;font-family:"Zen Kaku Gothic New";color:var(--muted);font-size:11px;margin-top:2px}
+.item .btn.s{border-color:var(--paper);color:var(--paper)}
+.item .btn.s.del{border-color:#5a2a26;color:#d98a84}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
+.keybox{display:flex;gap:8px}.keybox input{flex:1}
+</style>
+</head>
+<body>
+<header><a class="back" href="../">← 管理画面のホーム</a><div class="brand">UPLOAD<small>動画を上げる（R2・k.minillust.com）</small></div></header>
+<main>
+
+<div class="card" id="keyCard">
+  <label for="key">合言葉（Cloudflareの受け付け係に設定したもの）</label>
+  <div class="keybox"><input id="key" type="password" autocomplete="current-password" placeholder="最初の1回だけ入れます"><button class="btn" id="keySave">保存</button></div>
+  <p class="hint" id="keyHint">この端末のブラウザにだけ保存されます。別の端末では、もう一度入れてください。</p>
+</div>
+
+<h2>UPLOAD<small>新しく上げる</small></h2>
+<div class="card">
+  <label class="drop" id="drop" for="file">ここを押して動画を選ぶ<small>またはここにドラッグ＆ドロップ（MP4がおすすめ・100MBまで）</small></label>
+  <input id="file" type="file" accept="video/*,image/*" hidden>
+  <div id="picked" class="hint"></div>
+  <label for="folder">入れる場所</label>
+  <select id="folder"><option value="v">v（紹介動画などの動画）</option><option value="i">i（そのほかの画像）</option></select>
+  <label for="name">ファイル名（英小文字・数字・ハイフンだけ）</label>
+  <div class="row"><input id="name" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="例：fuji"><span class="ext" id="ext">.mp4</span></div>
+  <p class="hint">URLはこうなります：</p>
+  <div class="url" id="preview">https://k.minillust.com/v/〜</div>
+  <button class="btn big" id="go" disabled>上げる</button>
+  <div class="bar" id="bar"><i></i></div>
+  <div class="msg" id="msg"></div>
+  <div class="done-box" id="doneBox">
+    <b>上げました！</b> このURLを「キャラ（作品）」の「紹介動画のURL」に貼ってください。
+    <div class="url" id="doneUrl"></div>
+    <p style="margin:8px 0 0"><button class="btn s dark" id="doneCopy">URLをコピー</button> <a class="btn s" href="https://min-illust.netlify.app/admin/edit/#/collections/characters" target="_blank" rel="noopener">キャラ（作品）を開く</a></p>
+  </div>
+</div>
+
+<h2>FILES<small>上げてある動画・画像</small></h2>
+<div class="list" id="list"><p class="note">合言葉を保存すると、ここに一覧が出ます。</p></div>
+<p class="note">同じ名前で上げ直すと、前のファイルと入れ替わります（URLはそのまま）。見る人の画面に反映されるまで、最大1時間くらいかかることがあります。</p>
+
+</main>
+<script>
+const API="https://minillust-up.sum-hoods7b.workers.dev", PUB="https://k.minillust.com";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let KEY=""; try{KEY=localStorage.getItem("minUploadKey")||""}catch{}
+let file=null, existing=new Set();
+if(KEY){$("key").value=KEY;$("keyHint").textContent="合言葉は保存してあります。変えたときだけ入れ直してください。"}
+
+const slug=s=>String(s||"").toLowerCase().replace(/\.[^.]+$/,"").normalize("NFKC").replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"").replace(/-+/g,"-").replace(/^-|-$/g,"");
+const extOf=f=>{const m=(f.name||"").toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:(f.type.split("/")[1]||"bin")};
+const size=n=>n>1048576?(n/1048576).toFixed(1)+"MB":Math.max(1,Math.round(n/1024))+"KB";
+const keyPath=()=>`${$("folder").value}/${$("name").value}.${file?extOf(file):"mp4"}`;
+function refresh(){
+  const ok=file&&/^[a-z0-9][a-z0-9-]*$/.test($("name").value)&&KEY;
+  $("ext").textContent="."+(file?extOf(file):"mp4");
+  $("preview").textContent=`${PUB}/${$("folder").value}/${$("name").value||"〜"}.${file?extOf(file):"mp4"}`;
+  $("go").disabled=!ok;
+  $("msg").className="msg";
+  $("msg").textContent=!KEY?"先に合言葉を保存してください。":file&&$("name").value&&!/^[a-z0-9][a-z0-9-]*$/.test($("name").value)?"ファイル名は英小文字・数字・ハイフンだけにしてください。":file&&existing.has(keyPath())?"⚠️ 同じ名前のファイルがあります。上げると入れ替わります。":"";
+}
+function pick(f){if(!f)return;file=f;
+  $("picked").textContent=`選んだファイル：${f.name}（${size(f.size)}）`+(f.size>95*1048576?"　⚠️ 100MBを超えると上げられません。書き出しの画質を少し下げてください。":"");
+  if(!$("name").value)$("name").value=slug(f.name)||"";
+  $("folder").value=f.type.startsWith("image/")?"i":"v";
+  $("doneBox").style.display="none";refresh()}
+$("file").onchange=e=>pick(e.target.files[0]);
+["dragenter","dragover"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.add("on")}));
+["dragleave","drop"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.remove("on")}));
+$("drop").addEventListener("drop",e=>pick(e.dataTransfer.files[0]));
+$("name").oninput=()=>{$("name").value=$("name").value.toLowerCase().replace(/[^a-z0-9-]/g,"");refresh()};
+$("folder").onchange=refresh;
+$("keySave").onclick=()=>{KEY=$("key").value.trim();try{localStorage.setItem("minUploadKey",KEY)}catch{}$("keyHint").textContent="保存しました。";load();refresh()};
+
+$("go").onclick=()=>{
+  if(!file)return; const kp=keyPath();
+  if(file.size>100*1048576){$("msg").className="msg err";$("msg").textContent="100MBを超えているので上げられません。";return}
+  $("go").disabled=true;$("bar").style.display="block";$("bar").firstElementChild.style.width="0";$("msg").className="msg";$("msg").textContent="上げています…（閉じないでください）";
+  const x=new XMLHttpRequest(); x.open("PUT",`${API}/${kp}`); x.setRequestHeader("X-Key",KEY); x.setRequestHeader("Content-Type",file.type||"application/octet-stream");
+  x.upload.onprogress=e=>{if(e.lengthComputable){$("bar").firstElementChild.style.width=(e.loaded/e.total*100)+"%";$("msg").textContent=`上げています… ${Math.round(e.loaded/e.total*100)}%（閉じないでください）`}};
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch{}
+    if(x.status===200&&j.ok){$("msg").textContent="";$("bar").style.display="none";$("doneBox").style.display="block";$("doneUrl").textContent=j.url;$("doneCopy").dataset.copy=j.url;file=null;$("file").value="";$("picked").textContent="";$("name").value="";load()}
+    else{$("msg").className="msg err";$("msg").textContent=x.status===401?"合言葉が違います。上で入れ直してください。":"上げられませんでした："+(j.error||x.status);$("go").disabled=false}};
+  x.onerror=()=>{$("msg").className="msg err";$("msg").textContent="つながりませんでした。受け付け係（minillust-up）の設定を確認してください。";$("go").disabled=false};
+  x.send(file);
+};
+
+async function load(){
+  if(!KEY)return;
+  $("list").innerHTML=`<p class="note">読み込み中…</p>`;
+  try{
+    const items=[];
+    for(const p of ["v/","i/"]){const r=await fetch(`${API}/list?prefix=${p}`,{headers:{"X-Key":KEY}});if(r.status===401)throw new Error("key");const j=await r.json();items.push(...(j.items||[]))}
+    existing=new Set(items.map(i=>i.key));
+    items.sort((a,b)=>String(b.uploaded).localeCompare(String(a.uploaded)));
+    $("list").innerHTML=items.length?items.map(i=>`<div class="item"><div class="nm">${esc(i.key)}<small>${size(i.size)}・${new Date(i.uploaded).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}</small></div>
+      <a class="btn s" href="${PUB}/${esc(i.key)}" target="_blank" rel="noopener">見る</a><button class="btn s" data-copy="${PUB}/${esc(i.key)}">URLをコピー</button><button class="btn s del" data-del="${esc(i.key)}">消す</button></div>`).join(""):`<p class="note">まだありません。</p>`;
+    refresh();
+  }catch(e){$("list").innerHTML=`<p class="note">${e.message==="key"?"合言葉が違います。上で入れ直してください。":"一覧を読み込めませんでした。受け付け係（minillust-up）の設定を確認してください。"}</p>`}
+}
+document.addEventListener("click",async e=>{
+  const c=e.target.closest("[data-copy]");
+  if(c){try{await navigator.clipboard.writeText(c.dataset.copy)}catch{}const o=c.textContent;c.classList.add("done");c.textContent="コピーしました";setTimeout(()=>{c.classList.remove("done");c.textContent=o},1400);return}
+  const d=e.target.closest("[data-del]");
+  if(d){if(!confirm(`${d.dataset.del} を消しますか？\nこのURLを使っている作品ページやキャラぷでは表示されなくなります。`))return;
+    const r=await fetch(`${API}/${d.dataset.del}`,{method:"DELETE",headers:{"X-Key":KEY}});if(r.ok)load();else alert("消せませんでした")}
+});
+load();refresh();
+</script>
+</body>
+</html>
