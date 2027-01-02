@@ -6,27 +6,45 @@
     "恋愛",
     "日常・現代"
   ],
-  "tagline": "",
   "synopsis": "あなたのことが好きすぎて、1時間に1回は連絡がないと嫌。\nGPS共有は当たり前。自分の知らない人と会われるのも嫌。怒る。問い詰める。\nすぐには許してくれない。\nでもその全部、好きすぎるから。",
-  "profiles": [],
+  "cast": [
+    {
+      "name": "綾瀬唯斗"
+    }
+  ],
   "charas": [
     "綾瀬唯斗"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6a4b817114dbc97a91695c53",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6a48f2c6aae9046978050df5",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "visibility": "通常",
   "tags": [
     "彼氏",
     "激重彼氏"
   ],
   "featured": false,
   "thumb": "/images/01_平常時.png",
-  "story": "https://s.kyarapu.com/s/6a4b817114dbc97a91695c53",
-  "talk": "https://s.kyarapu.com/s/6a48f2c6aae9046978050df5",
-  "talks": [],
   "updates": [
     {
       "date": "2026-11-19",
       "text": "ストーリー版｜サムネイル変更&画像追加・変更"
     }
   ],
-  "illust_tags": [],
-  "visibility": "通常"
+  "illust_tags": []
 }

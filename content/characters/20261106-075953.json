@@ -6,86 +6,94 @@
     "恋愛",
     "日常・現代"
   ],
-  "tagline": "",
   "synopsis": "住む場所を失ったあなたは、偶然再会した幼なじみ三兄弟の父親に誘われ、極道一家の本邸で暮らすことに。\nそこにいたのは、初恋の相手、今も仲のいい親友、昔から可愛がってきた弟分の三兄弟。\n幼なじみとの突然の同居生活が、止まっていた関係を少しずつ変えていく。",
-  "profiles": [
+  "cast": [
     {
-      "name": "鷹峰 尊士",
-      "birthday": "10/11",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "A型"
-        },
-        {
-          "label": "身長",
-          "value": "178cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "甘いもの（本人は秘密にしている）"
-        },
-        {
-          "label": "苦手なこと",
-          "value": "早起き"
-        },
-        {
-          "label": "趣味",
-          "value": "料理、菓子作り"
-        }
-      ]
+      "name": "鷹峰尊士",
+      "profile": {
+        "birthday": "10/11",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "A型"
+          },
+          {
+            "label": "身長",
+            "value": "178cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "甘いもの（本人は秘密にしている）"
+          },
+          {
+            "label": "苦手なこと",
+            "value": "早起き"
+          },
+          {
+            "label": "趣味",
+            "value": "料理、菓子作り"
+          }
+        ],
+        "display_name": "鷹峰 尊士"
+      }
     },
     {
-      "name": "鷹峰 凪",
-      "birthday": "7/9",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "O型"
-        },
-        {
-          "label": "身長",
-          "value": "180cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "焼肉"
-        },
-        {
-          "label": "苦手なこと",
-          "value": "片付け"
-        },
-        {
-          "label": "趣味",
-          "value": "ゲーム、スニーカー収集"
-        }
-      ]
+      "name": "鷹峰凪",
+      "profile": {
+        "birthday": "7/9",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "O型"
+          },
+          {
+            "label": "身長",
+            "value": "180cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "焼肉"
+          },
+          {
+            "label": "苦手なこと",
+            "value": "片付け"
+          },
+          {
+            "label": "趣味",
+            "value": "ゲーム、スニーカー収集"
+          }
+        ],
+        "display_name": "鷹峰 凪"
+      }
     },
     {
-      "name": "鷹峰 澪",
-      "birthday": "12/24",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "A型"
-        },
-        {
-          "label": "身長",
-          "value": "175cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "魚料理"
-        },
-        {
-          "label": "苦手なこと",
-          "value": "夜更かし"
-        },
-        {
-          "label": "趣味",
-          "value": "読書、写真撮影"
-        }
-      ]
+      "name": "鷹峰澪",
+      "profile": {
+        "birthday": "12/24",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "A型"
+          },
+          {
+            "label": "身長",
+            "value": "175cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "魚料理"
+          },
+          {
+            "label": "苦手なこと",
+            "value": "夜更かし"
+          },
+          {
+            "label": "趣味",
+            "value": "読書、写真撮影"
+          }
+        ],
+        "display_name": "鷹峰 澪"
+      }
     }
   ],
   "charas": [
@@ -93,6 +101,39 @@
     "鷹峰凪",
     "鷹峰澪"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6aeda342c43e3162f8c108d7",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [
+    {
+      "name": "鷹峰尊士",
+      "url": "https://s.kyarapu.com/s/6aef4510c2bd3b4f6cb6e50e",
+      "limited": false,
+      "early": false,
+      "release": ""
+    },
+    {
+      "name": "鷹峰凪",
+      "url": "https://s.kyarapu.com/s/6af1a1610e6c04f5bdd25812",
+      "limited": false,
+      "early": false,
+      "release": ""
+    },
+    {
+      "name": "鷹峰澪",
+      "url": "https://s.kyarapu.com/s/6af2c09b58a01f87805d6d86",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "visibility": "通常",
   "tags": [
     "幼馴染",
     "極道",
@@ -100,28 +141,11 @@
   ],
   "featured": false,
   "thumb": "/images/スチル_17.png",
-  "story": "https://s.kyarapu.com/s/6aeda342c43e3162f8c108d7",
-  "talk": "",
-  "talks": [
-    {
-      "name": "鷹峰尊士",
-      "url": "https://s.kyarapu.com/s/6aef4510c2bd3b4f6cb6e50e"
-    },
-    {
-      "name": "鷹峰凪",
-      "url": "https://s.kyarapu.com/s/6af1a1610e6c04f5bdd25812"
-    },
-    {
-      "name": "鷹峰澪",
-      "url": "https://s.kyarapu.com/s/6af2c09b58a01f87805d6d86"
-    }
-  ],
   "updates": [
     {
       "date": "2026-11-19",
       "text": "ストーリー版｜サムネイル変更"
     }
   ],
-  "illust_tags": [],
-  "visibility": "通常"
+  "illust_tags": []
 }

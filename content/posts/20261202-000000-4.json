@@ -10,16 +10,20 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/レトロゲーム_Min.jpg",
-    "/images/カプセルトイの世界_Min.jpg",
-    "/images/カラーペイント_Min.jpg"
+  "images": [
+    {
+      "src": "/images/レトロゲーム_Min.jpg",
+      "caption": "レトロゲーム"
+    },
+    {
+      "src": "/images/カプセルトイの世界_Min.jpg",
+      "caption": "カプセルトイの世界"
+    },
+    {
+      "src": "/images/カラーペイント_Min.jpg",
+      "caption": "カラーペイント"
+    }
   ],
-  "bulk_captions": "レトロゲーム\nカプセルトイの世界\nカラーペイント",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

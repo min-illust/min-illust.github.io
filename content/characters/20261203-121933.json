@@ -5,83 +5,97 @@
   "genres": [
     "日常・現代"
   ],
-  "tagline": "",
   "synopsis": "仲のいい友人である晋と燈真は、どちらも恋愛に自由奔放な男。\nある日、三人で飲んでいると、二人の恋愛事情についての話になり……。\n「なあ、ぶっちゃけ俺と燈真なら、どっちがマシ？」",
-  "profiles": [
+  "cast": [
     {
-      "name": "雛瀬 晋",
-      "birthday": "9/18",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "B型"
-        },
-        {
-          "label": "身長",
-          "value": "180cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "焼きそば、焼き肉"
-        },
-        {
-          "label": "苦手なもの",
-          "value": "酸っぱいもの"
-        },
-        {
-          "label": "趣味",
-          "value": "映画鑑賞、競馬"
-        }
-      ]
+      "name": "雛瀬晋",
+      "profile": {
+        "birthday": "9/18",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "B型"
+          },
+          {
+            "label": "身長",
+            "value": "180cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "焼きそば、焼き肉"
+          },
+          {
+            "label": "苦手なもの",
+            "value": "酸っぱいもの"
+          },
+          {
+            "label": "趣味",
+            "value": "映画鑑賞、競馬"
+          }
+        ],
+        "display_name": "雛瀬 晋"
+      }
     },
     {
       "name": "月島燈真",
-      "birthday": "7/13",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "A型"
-        },
-        {
-          "label": "身長",
-          "value": "178cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "コンビニスイーツ、ラーメン、寿司"
-        },
-        {
-          "label": "苦手なもの",
-          "value": "辛すぎるもの"
-        },
-        {
-          "label": "趣味",
-          "value": "シルバーアクセサリー、香水集め"
-        }
-      ]
+      "profile": {
+        "birthday": "7/13",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "A型"
+          },
+          {
+            "label": "身長",
+            "value": "178cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "コンビニスイーツ、ラーメン、寿司"
+          },
+          {
+            "label": "苦手なもの",
+            "value": "辛すぎるもの"
+          },
+          {
+            "label": "趣味",
+            "value": "シルバーアクセサリー、香水集め"
+          }
+        ]
+      }
     }
   ],
   "charas": [
     "雛瀬晋",
     "月島燈真"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6b1b95a04bc8f48812b64e36",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6b115e1be47125f6e18b25d7",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "visibility": "通常",
   "tags": [
     "親友",
     "クズ",
     "友達"
   ],
   "featured": false,
-  "visibility": "通常",
-  "release_plan": "",
   "remake": false,
   "thumb": "/images/元絵-2.png",
-  "story": "https://s.kyarapu.com/s/6b1b95a04bc8f48812b64e36",
-  "story_early": false,
-  "story_name": "",
-  "stories_more": [],
-  "talk": "https://s.kyarapu.com/s/6b115e1be47125f6e18b25d7",
-  "talk_early": false,
-  "talks": [],
   "updates": [],
   "illust_tags": []
 }

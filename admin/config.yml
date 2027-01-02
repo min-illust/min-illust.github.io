@@ -91,7 +91,7 @@ collections:
         hint: "一緒に出ている作品のキャラを選びます（上の「キャラ名」は選んだメインの作品のキャラだけが候補に出るため）"
       - { name: charas_free, label: キャラ名（一覧にないとき・オリジナル・手入力）, label_singular: キャラ名, widget: list, required: false, hint: "名前のあるオリジナルキャラや、まだ登録していないキャラ" }
       - name: images
-        label: 画像（複数OK・任意）
+        label: 画像（1枚ずつ・キャラ・タグ・一言を付けられます）
         label_singular: 画像
         widget: list
         required: false
@@ -111,11 +111,7 @@ collections:
             required: false
             filters: [{ field: title, values: ["{{fields.work}}"] }]
           - { name: tags, label: この画像のタグ（任意・カンマ区切り）, widget: list, required: false, hint: "投稿全体のタグに追加で付きます（スーツ・眼鏡など）" }
-      - { name: images_bulk, label: 画像（まとめて追加・任意）, widget: image, multiple: true, required: false, choose_url: false, hint: "複数の画像をまとめて選べます（/admin2/ の管理画面）。一言や表紙を付けたい画像は上の「画像」の欄へ。ここの画像は上の画像のあとに並びます" }
-      - { name: bulk_captions, label: まとめて追加した画像の一言（任意・上から順に1行ずつ）, widget: text, required: false, hint: "1行目が1枚目、2行目が2枚目…。一言がいらない画像は空の行にしてください" }
-      - { name: bulk_charas, label: まとめて追加した画像のキャラ（任意・上から順に1行ずつ・2人以上はカンマ区切り）, widget: text, required: false, hint: "例：1行目「蒼司」2行目「蓮」3行目「蒼司, 蓮」。空の行の画像は、投稿の「キャラ名」が付きます" }
-      - { name: bulk_tags, label: まとめて追加した画像のタグ（任意・上から順に1行ずつ・1行の中はカンマ区切り）, widget: text, required: false, hint: "例：1行目「ハロウィン, 仮装」2行目「仕事」。タグがいらない画像は空の行に" }
-      - { name: bulk_cover, label: まとめて追加した画像で表紙にするもの（任意・何枚目か）, widget: number, value_type: int, min: 1, required: false, hint: "例：3 なら、まとめて追加した3枚目が表紙（新着の1枚目）。上の「画像」の欄で表紙にチェックがあればそちらが優先" }
+      - { name: images_bulk, label: 画像（まとめて追加・任意）, widget: image, multiple: true, required: false, choose_url: false, hint: "何枚でもまとめて選べます。保存して1分ほどすると、上の「画像」の欄に1枚ずつ振り分けられます。開き直すと、1枚ずつキャラ・タグ・一言・表紙を付けられます（振り分けが終わるまで、この投稿は開いたまま続けて編集しないでください）" }
       - name: media
         label: 曲・動画のURL（Suno / YouTube・任意）
         label_singular: URL
@@ -159,40 +155,75 @@ collections:
         multiple: true
         min: 1
         options: ["恋愛", "日常・現代", "ファンタジー", "BL", "その他"]
-      - { name: tagline, label: 一言紹介（キャラぷと同じ説明文・あらすじがないときに出ます）, widget: text, required: false }
-      - { name: synopsis, label: あらすじ（短め・作品ページの最初に出ます）, widget: text, required: false, hint: "2〜4行くらいがおすすめ。入れると作品ページでは一言紹介の代わりにこちらが出ます" }
-      - name: profiles
-        label: キャラプロフィール（ここでしか見られない情報・任意）
+      - { name: synopsis, label: あらすじ（作品ページの最初に出ます）, widget: text, required: false, hint: "2〜4行くらいがおすすめ" }
+      - name: cast
+        label: 登場キャラ
         label_singular: キャラ
         widget: list
         required: false
         summary: "{{fields.name}}"
-        hint: "シミュなら1人ずつ追加。内容が空の項目はサイトに出ません。物語のネタバレになる情報は入れない方が安心です"
+        hint: "まず名前を入れて、プロフィールを載せたいキャラだけ「プロフィール」を開いて入れます。キャラ名は自動でタグになり、イラスト投稿のキャラの候補にもなります"
         fields:
           - { name: name, label: キャラ名, widget: string }
-          - { name: birthday, label: 誕生日（任意・例：3/14）, widget: string, required: false, hint: "「3/14」や「3月14日」の形で。当日はサイトに🎂マークが付きます" }
-          - name: items
-            label: 項目（追加・削除・並べ替えOK）
-            label_singular: 項目
-            widget: list
+          - name: profile
+            label: プロフィール（押すと開きます・載せるキャラだけ）
+            widget: object
             required: false
-            summary: "{{fields.label}}：{{fields.value}}"
-            default: [{ label: 血液型 }, { label: 身長 }, { label: 好きな食べ物 }, { label: 苦手なもの }, { label: 趣味 }]
+            collapsed: true
             fields:
-              - { name: label, label: 項目名, widget: string }
-              - { name: value, label: 内容, widget: string, required: false }
-      - { name: charas, label: 登場キャラ名（複数OK）, label_singular: キャラ名, widget: list, required: false, hint: "シミュなら全員分。作品名とキャラ名は自動でタグになります" }
-      - { name: tags, label: タグ（幼馴染・同居など・カンマ区切り・任意）, widget: list, required: false, hint: "作品名とキャラ名は自動でタグになるので、ここには入れなくてOK" }
-      - { name: featured, label: おすすめに表示（一覧の上に固定で出ます）, widget: boolean, default: false, required: false }
+              - { name: display_name, label: プロフィールに出す名前（任意・読み仮名つきなど。空ならキャラ名）, widget: string, required: false }
+              - { name: birthday, label: 誕生日（任意・例：3/14）, widget: string, required: false, hint: "「3/14」や「3月14日」の形で。当日はサイトに🎂マークが付きます" }
+              - name: items
+                label: 項目（追加・削除・並べ替えOK。内容が空の項目はサイトに出ません）
+                label_singular: 項目
+                widget: list
+                required: false
+                summary: "{{fields.label}}：{{fields.value}}"
+                default: [{ label: 血液型 }, { label: 身長 }, { label: 好きな食べ物 }, { label: 苦手なもの }, { label: 趣味 }]
+                fields:
+                  - { name: label, label: 項目名, widget: string }
+                  - { name: value, label: 内容, widget: string, required: false }
+      - name: story_links
+        label: ストーリー
+        label_singular: ストーリー
+        widget: list
+        required: false
+        summary: "{{fields.name}} {{fields.url}}"
+        hint: "＋でストーリーを追加できます。サイト限定・先行公開はストーリーごとに選べます"
+        fields:
+          - { name: name, label: "タイトル（ストーリーが2つ以上のときボタンに出ます・例：本編、第2部。1つだけなら空でOK）", widget: string, required: false }
+          - name: url
+            label: URL（キャラぷ）
+            widget: string
+            pattern: ['^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
+          - { name: limited, label: 🔒 サイト限定（キャラぷではリンク公開・このサイトからだけ遊べる）, widget: boolean, default: false, required: false }
+          - { name: early, label: ⏩ 先行公開（キャラぷで一般公開する前に、このサイトから先に遊べる）, widget: boolean, default: false, required: false }
+          - { name: release, label: 一般公開の予定（⏩先行公開にしたときだけ・任意・例：1/15、1月中旬）, widget: string, required: false }
+      - name: talk_links
+        label: トーク
+        label_singular: トーク
+        widget: list
+        required: false
+        summary: "{{fields.name}} {{fields.url}}"
+        hint: "＋でトークを追加できます。シミュなどキャラごとにトークがあるときは、タイトルに「登場キャラ」と同じ名前を入れるとプロフィールにもトークのボタンが付きます"
+        fields:
+          - { name: name, label: "タイトル（キャラ名など。トークが2つ以上のときボタンに出ます。1つだけなら空でOK）", widget: string, required: false }
+          - name: url
+            label: URL（キャラぷ）
+            widget: string
+            pattern: ['^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
+          - { name: limited, label: 🔒 サイト限定（キャラぷではリンク公開・このサイトからだけ遊べる）, widget: boolean, default: false, required: false }
+          - { name: early, label: ⏩ 先行公開（キャラぷで一般公開する前に、このサイトから先に遊べる）, widget: boolean, default: false, required: false }
+          - { name: release, label: 一般公開の予定（⏩先行公開にしたときだけ・任意・例：1/15、1月中旬）, widget: string, required: false }
       - name: visibility
         label: 公開の範囲
         widget: select
-        options: [通常, サイト限定, 先行公開, 非表示]
+        options: [通常, 非表示]
         default: 通常
         required: true
-        hint: "サイト限定：キャラぷではリンク公開の作品。一覧で🔒の印が付きます／先行公開：キャラぷで一般公開する前に、このサイトから先に遊べる作品・⏩の印（一般公開したら「通常」に戻してください）／非表示：一覧・検索・CREATIVE LOGのどこにも出さず、作品ページのURLを知っている人だけ"
-      - { name: release_plan, label: 一般公開の予定（先行公開のとき・任意・例：12/1、12月上旬）, widget: string, required: false }
+        hint: "非表示：サイトの一覧には出さず、URLを知っている人だけが見られます（公開前の準備など）。サイト限定・先行公開は、上のストーリー・トークごとにチェックします"
       - { name: remake, label: リメイク予定（「リメイク予定」の印が付きます）, widget: boolean, default: false, required: false }
+      - { name: featured, label: おすすめに表示（一覧の上に固定で出ます）, widget: boolean, default: false, required: false }
       - { name: thumb, label: サムネ（顔のイラスト・正方形に自動で切り抜き）, widget: image, choose_url: false, required: false }
       - name: intro_video
         label: 紹介動画のURL（R2の動画 https://k.minillust.com/v/〜.mp4 か YouTube・任意）
@@ -207,46 +238,8 @@ collections:
         required: false
         pattern: ['^$|^https://(www\.)?suno\.(com|ai)/', "SunoのURL（https://suno.com/song/〜）を入れてください"]
         hint: "曲のページのURL（suno.com/song/〜 か 共有の suno.com/s/〜）。作品ページで、押すとその場で流れます"
-      - name: story
-        label: ストーリーのURL（キャラぷ・あるときだけ）
-        widget: string
-        required: false
-        pattern: ['^$|^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-      - { name: story_early, label: このストーリーを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき・どれにもチェックがなければ全部）, widget: boolean, default: false, required: false }
-      - { name: story_name, label: このストーリーの名前（ストーリーが2つ以上のときボタンに出ます・任意・例：本編、第1部）, widget: string, required: false }
-      - name: stories_more
-        label: 2つ目からのストーリー（ストーリーが2つ以上あるとき）
-        label_singular: ストーリー
-        widget: list
-        required: false
-        summary: "{{fields.name}}"
-        fields:
-          - { name: name, label: 名前（ボタンに出ます・例：第2部、別ルート）, widget: string, required: false }
-          - name: url
-            label: ストーリーのURL
-            widget: string
-            pattern: ['^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-          - { name: early, label: このストーリーを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき）, widget: boolean, default: false, required: false }
-      - name: talk
-        label: トークのURL（キャラぷ・トークが1つだけのとき）
-        widget: string
-        required: false
-        pattern: ['^$|^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-      - { name: talk_early, label: このトークを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき）, widget: boolean, default: false, required: false }
-      - name: talks
-        label: キャラごとのトーク（シミュなど、トークが複数あるとき）
-        label_singular: トーク
-        widget: list
-        required: false
-        summary: "{{fields.name}}"
-        hint: "キャラ名は「登場キャラ名」と同じ名前にすると、プロフィールにもトークのボタンが付きます"
-        fields:
-          - { name: name, label: キャラ名, widget: string }
-          - name: url
-            label: トークのURL
-            widget: string
-            pattern: ['^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-          - { name: early, label: このトークを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき）, widget: boolean, default: false, required: false }
+      - { name: tags, label: タグ（幼馴染・同居など・任意）, widget: list, required: false, hint: "作品名とキャラ名は自動でタグになるので、ここには入れなくてOK" }
+      - { name: charas, label: 登場キャラ名（自動）, widget: hidden, required: false }
       - name: updates
         label: 更新履歴（スチル追加など。新しいものを上に）
         label_singular: 更新

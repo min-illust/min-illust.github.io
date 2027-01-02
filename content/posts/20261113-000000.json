@@ -8,17 +8,23 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_05.jpg",
-    "/images/スチル_06-5.jpg",
-    "/images/スチル_07-2.jpg",
-    "/images/スチル_08-2.jpg",
-    "/images/スチル_09-3.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_05.jpg"
+    },
+    {
+      "src": "/images/スチル_06-5.jpg"
+    },
+    {
+      "src": "/images/スチル_07-2.jpg"
+    },
+    {
+      "src": "/images/スチル_08-2.jpg"
+    },
+    {
+      "src": "/images/スチル_09-3.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

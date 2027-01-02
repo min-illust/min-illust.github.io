@@ -11,14 +11,11 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/トーク版公開告知_3_Min.jpg"
+  "images": [
+    {
+      "src": "/images/トーク版公開告知_3_Min.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

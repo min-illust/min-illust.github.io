@@ -10,14 +10,15 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/恋愛温度差_5_Min.jpg"
+  "images": [
+    {
+      "src": "/images/恋愛温度差_5_Min.jpg",
+      "caption": "トーク公開記念",
+      "tags": [
+        "トーク公開記念"
+      ]
+    }
   ],
-  "bulk_captions": "トーク公開記念",
-  "bulk_charas": "",
-  "bulk_tags": "トーク公開記念",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

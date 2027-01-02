@@ -8,18 +8,38 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/C9724EA7-96E1-40CF-BC5D-4338074A8BDF.jpg",
-    "/images/スチル_03-5.jpg",
-    "/images/スチル_08-3.jpg",
-    "/images/スチル_10-1.jpg",
-    "/images/スチル_13.jpg"
+  "images": [
+    {
+      "src": "/images/C9724EA7-96E1-40CF-BC5D-4338074A8BDF.jpg",
+      "charas": [
+        "夏坂律希"
+      ]
+    },
+    {
+      "src": "/images/スチル_03-5.jpg",
+      "charas": [
+        "春宮琉衣"
+      ]
+    },
+    {
+      "src": "/images/スチル_08-3.jpg",
+      "charas": [
+        "秋月慶介"
+      ]
+    },
+    {
+      "src": "/images/スチル_10-1.jpg",
+      "charas": [
+        "秋月慶介"
+      ]
+    },
+    {
+      "src": "/images/スチル_13.jpg",
+      "charas": [
+        "冬月澄人"
+      ]
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "夏坂律希\n春宮琉衣\n秋月慶介\n秋月慶介\n冬月澄人",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

@@ -6,47 +6,59 @@
     "恋愛",
     "日常・現代"
   ],
-  "tagline": "🎤 柏木星夜（かしわぎ せいや）｜27歳\n人気アイドルグループNOCTAVE所属・活動名SEI\n穏やかな笑顔と丁寧な振る舞いで人気を集める、完璧な好青年。しかし、素顔は毒舌で皮肉屋。人をからかい、その反応を楽しむ意地悪な天邪鬼。\nあなたとは、ある夜に会員制バーで出会った。",
-  "synopsis": "",
-  "profiles": [
+  "synopsis": "🎤 柏木星夜（かしわぎ せいや）｜27歳\n人気アイドルグループNOCTAVE所属・活動名SEI\n穏やかな笑顔と丁寧な振る舞いで人気を集める、完璧な好青年。しかし、素顔は毒舌で皮肉屋。人をからかい、その反応を楽しむ意地悪な天邪鬼。\nあなたとは、ある夜に会員制バーで出会った。",
+  "cast": [
     {
       "name": "柏木星夜",
-      "birthday": "12/25",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "AB型"
-        },
-        {
-          "label": "身長",
-          "value": "182cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "ヘルシーな野菜料理、苦めなコーヒー"
-        },
-        {
-          "label": "苦手なもの",
-          "value": "味の濃い料理、"
-        },
-        {
-          "label": "趣味",
-          "value": "シルバーアクセサリー集め、映画鑑賞"
-        },
-        {
-          "label": "特技",
-          "value": "どこでも寝れる"
-        },
-        {
-          "label": "実は…",
-          "value": "日々のスキンケアの方法にこだわりがある。"
-        }
-      ]
+      "profile": {
+        "birthday": "12/25",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "AB型"
+          },
+          {
+            "label": "身長",
+            "value": "182cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "ヘルシーな野菜料理、苦めなコーヒー"
+          },
+          {
+            "label": "苦手なもの",
+            "value": "味の濃い料理、"
+          },
+          {
+            "label": "趣味",
+            "value": "シルバーアクセサリー集め、映画鑑賞"
+          },
+          {
+            "label": "特技",
+            "value": "どこでも寝れる"
+          },
+          {
+            "label": "実は…",
+            "value": "日々のスキンケアの方法にこだわりがある。"
+          }
+        ]
+      }
     }
   ],
   "charas": [
     "柏木星夜"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6af415bca0ae3d382658eafe",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [],
+  "visibility": "通常",
   "tags": [
     "アイドル",
     "毒舌",
@@ -54,10 +66,6 @@
   ],
   "featured": false,
   "thumb": "/images/00_元絵.png",
-  "story": "https://s.kyarapu.com/s/6af415bca0ae3d382658eafe",
-  "talk": "",
-  "talks": [],
   "updates": [],
-  "illust_tags": [],
-  "visibility": "通常"
+  "illust_tags": []
 }

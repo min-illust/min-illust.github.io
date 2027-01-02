@@ -10,14 +10,15 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/ストーリー公開_5.png"
+  "images": [
+    {
+      "src": "/images/ストーリー公開_5.png",
+      "caption": "ストーリー公開記念",
+      "tags": [
+        "ストーリー公開記念"
+      ]
+    }
   ],
-  "bulk_captions": "ストーリー公開記念",
-  "bulk_charas": "",
-  "bulk_tags": "ストーリー公開記念",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

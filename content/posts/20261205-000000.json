@@ -15,14 +15,15 @@
   "charas_free": [
     "大原望"
   ],
-  "images": [],
-  "images_bulk": [
-    "/images/大学生_3_Min.jpg"
+  "images": [
+    {
+      "src": "/images/大学生_3_Min.jpg",
+      "caption": "大学生",
+      "tags": [
+        "コラボ"
+      ]
+    }
   ],
-  "bulk_captions": "大学生",
-  "bulk_charas": "",
-  "bulk_tags": "コラボ",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

@@ -5,20 +5,30 @@
   "genres": [
     "恋愛"
   ],
-  "tagline": "一ノ瀬類（いちのせ るい）|25歳\n保育士。\n一見すると、穏やかで人当たりのいい彼氏。\nでも、あなたへの愛情はかなり重い。\nあなたに選ばれることが何より嬉しく、他の誰かや何かを優先されると黙っていられない。\n選ばれるほど愛情は強くなり、もっと自分を求めてほしくなる。\n愛してる。だから、俺を一番にして。",
-  "synopsis": "",
-  "profiles": [],
+  "synopsis": "一ノ瀬類（いちのせ るい）|25歳\n保育士。\n一見すると、穏やかで人当たりのいい彼氏。\nでも、あなたへの愛情はかなり重い。\nあなたに選ばれることが何より嬉しく、他の誰かや何かを優先されると黙っていられない。\n選ばれるほど愛情は強くなり、もっと自分を求めてほしくなる。\n愛してる。だから、俺を一番にして。",
+  "cast": [
+    {
+      "name": "一ノ瀬類"
+    }
+  ],
   "charas": [
     "一ノ瀬類"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6ab92ae83cea6ad1e8d9cb44",
+      "limited": true,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [],
+  "visibility": "通常",
   "tags": [],
   "featured": false,
-  "visibility": "サイト限定",
   "remake": false,
   "thumb": "/images/00_元絵-1.webp",
-  "story": "https://s.kyarapu.com/s/6ab92ae83cea6ad1e8d9cb44",
-  "talk": "",
-  "talks": [],
   "updates": [],
   "illust_tags": []
 }

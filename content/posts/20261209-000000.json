@@ -13,14 +13,11 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/メイン_5_Min.jpg"
+  "images": [
+    {
+      "src": "/images/メイン_5_Min.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

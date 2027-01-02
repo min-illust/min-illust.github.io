@@ -8,16 +8,20 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/金色の月と雲.jpg",
-    "/images/バブルガム_Min.jpg",
-    "/images/グミキャンディの世界_4_修正_Min.jpg"
+  "images": [
+    {
+      "src": "/images/金色の月と雲.jpg",
+      "caption": "金色の月と雲"
+    },
+    {
+      "src": "/images/バブルガム_Min.jpg",
+      "caption": "バブルガム"
+    },
+    {
+      "src": "/images/グミキャンディの世界_4_修正_Min.jpg",
+      "caption": "グミキャンディの世界"
+    }
   ],
-  "bulk_captions": "金色の月と雲\nバブルガム\nグミキャンディの世界",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

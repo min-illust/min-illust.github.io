@@ -1,5 +1,6 @@
 // Min. CREATIVE LOG — サイトを組み立てるスクリプト（GitHub Actionsで自動実行）
 // content/ の作品データと images/ の画像から、_site/ に公開用のサイトを作ります。
+import { fromNew } from "./chara-format.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -115,7 +116,7 @@ const charaDir = path.join(ROOT, "content/characters");
 const charaFiles = (await exists(charaDir)) ? (await fs.readdir(charaDir)).filter((f) => f.endsWith(".json")) : [];
 const works = []; // { id, f, raw, title, charas, keys, names }
 for (const f of charaFiles) {
-  const raw = await readJSON(path.join(charaDir, f), null);
+  const raw = fromNew(await readJSON(path.join(charaDir, f), null)); // 新しい形のデータは古い形に直して使う（scripts/chara-format.mjs）
   if (!raw || !raw.title || !day(raw.published)) { console.warn("読み込めないキャラ:", f); continue; }
   const title = String(raw.title).trim();
   works.push({

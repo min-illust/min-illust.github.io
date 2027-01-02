@@ -10,21 +10,32 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_19-5.jpg",
-    "/images/スチル_21-2.jpg",
-    "/images/スチル_22-2.jpg",
-    "/images/スチル_24_2.jpg",
-    "/images/スチル_26_2-1.jpg",
-    "/images/スチル_27-2.jpg",
-    "/images/スチル_28-3.jpg",
-    "/images/スチル_29-4.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_19-5.jpg"
+    },
+    {
+      "src": "/images/スチル_21-2.jpg"
+    },
+    {
+      "src": "/images/スチル_22-2.jpg"
+    },
+    {
+      "src": "/images/スチル_24_2.jpg"
+    },
+    {
+      "src": "/images/スチル_26_2-1.jpg"
+    },
+    {
+      "src": "/images/スチル_27-2.jpg"
+    },
+    {
+      "src": "/images/スチル_28-3.jpg"
+    },
+    {
+      "src": "/images/スチル_29-4.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

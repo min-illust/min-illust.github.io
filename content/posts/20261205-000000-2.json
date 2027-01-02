@@ -16,14 +16,15 @@
     "綾瀬唯斗",
     "黒川恭平"
   ],
-  "images": [],
-  "images_bulk": [
-    "/images/アパレル組_2_Min.jpg"
+  "images": [
+    {
+      "src": "/images/アパレル組_2_Min.jpg",
+      "caption": "アパレル店員",
+      "tags": [
+        "コラボ"
+      ]
+    }
   ],
-  "bulk_captions": "アパレル店員",
-  "bulk_charas": "",
-  "bulk_tags": "コラボ",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

@@ -62,16 +62,31 @@
         "セドリック・ヴァルグレン"
       ],
       "tags": []
+    },
+    {
+      "src": "/images/from-PixAI-2068736107607798808.jpg",
+      "caption": "ハロウィン",
+      "tags": [
+        "ハロウィン"
+      ]
+    },
+    {
+      "src": "/images/スチル_06.jpg",
+      "caption": "アイドル",
+      "tags": [
+        "現代パロディ",
+        "アイドル"
+      ]
+    },
+    {
+      "src": "/images/スチル_07.jpg",
+      "caption": "現代学生",
+      "tags": [
+        "現代パロディ",
+        "学生時代"
+      ]
     }
   ],
-  "images_bulk": [
-    "/images/from-PixAI-2068736107607798808.jpg",
-    "/images/スチル_06.jpg",
-    "/images/スチル_07.jpg"
-  ],
-  "bulk_captions": "ハロウィン\nアイドル\n現代学生",
-  "bulk_tags": "ハロウィン\n現代パロディ,アイドル\n現代パロディ,学生時代",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

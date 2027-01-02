@@ -5,20 +5,30 @@
   "genres": [
     "恋愛"
   ],
-  "tagline": "真壁 伊織（まかべ いおり）｜26歳\n音響会社に勤務するPAスタッフ。\nあなたとは、数年来の友人関係。\n何年一緒にいてもあなたへの興味だけは尽きない。\n友達のままでいる今も気に入っている。\nそれでも、この関係だけで終わるつもりはない。\nこれから先も、お前の隣にいるつもりだけど。",
-  "synopsis": "",
-  "profiles": [],
+  "synopsis": "真壁 伊織（まかべ いおり）｜26歳\n音響会社に勤務するPAスタッフ。\nあなたとは、数年来の友人関係。\n何年一緒にいてもあなたへの興味だけは尽きない。\n友達のままでいる今も気に入っている。\nそれでも、この関係だけで終わるつもりはない。\nこれから先も、お前の隣にいるつもりだけど。",
+  "cast": [
+    {
+      "name": "真壁伊織"
+    }
+  ],
   "charas": [
     "真壁伊織"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6abf23cf399d00f4aa40c016",
+      "limited": true,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [],
+  "visibility": "通常",
   "tags": [],
   "featured": false,
-  "visibility": "サイト限定",
   "remake": false,
   "thumb": "https://min-illust.github.io/images/00_元絵.webp",
-  "story": "https://s.kyarapu.com/s/6abf23cf399d00f4aa40c016",
-  "talk": "",
-  "talks": [],
   "updates": [],
   "illust_tags": []
 }

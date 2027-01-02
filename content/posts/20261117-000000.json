@@ -8,14 +8,11 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_04-2.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_04-2.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

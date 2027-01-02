@@ -14,15 +14,16 @@
     "大原望"
   ],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/IMG_2903.jpeg",
-    "/images/IMG_2904.jpeg"
+  "images": [
+    {
+      "src": "/images/IMG_2903.jpeg",
+      "caption": "唯斗と望"
+    },
+    {
+      "src": "/images/IMG_2904.jpeg",
+      "caption": "天使と悪魔"
+    }
   ],
-  "bulk_captions": "唯斗と望\n天使と悪魔",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

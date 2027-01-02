@@ -8,28 +8,53 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/彗と斗亜.jpg",
-    "/images/スチル_13-1.jpg",
-    "/images/スチル_14_2-1.jpg",
-    "/images/スチル_15-2.jpg",
-    "/images/スチル_16-1.jpg",
-    "/images/スチル_17-2.jpg",
-    "/images/スチル_18_2.jpg",
-    "/images/スチル_19.jpg",
-    "/images/スチル_20.jpg",
-    "/images/スチル_21.jpg",
-    "/images/スチル_23.jpg",
-    "/images/スチル_24-1.jpg",
-    "/images/スチル_25_2.jpg",
-    "/images/スチル_26_2.jpg",
-    "/images/スチル_29-1.jpg"
+  "images": [
+    {
+      "src": "/images/彗と斗亜.jpg"
+    },
+    {
+      "src": "/images/スチル_13-1.jpg"
+    },
+    {
+      "src": "/images/スチル_14_2-1.jpg"
+    },
+    {
+      "src": "/images/スチル_15-2.jpg"
+    },
+    {
+      "src": "/images/スチル_16-1.jpg"
+    },
+    {
+      "src": "/images/スチル_17-2.jpg"
+    },
+    {
+      "src": "/images/スチル_18_2.jpg"
+    },
+    {
+      "src": "/images/スチル_19.jpg"
+    },
+    {
+      "src": "/images/スチル_20.jpg"
+    },
+    {
+      "src": "/images/スチル_21.jpg"
+    },
+    {
+      "src": "/images/スチル_23.jpg"
+    },
+    {
+      "src": "/images/スチル_24-1.jpg"
+    },
+    {
+      "src": "/images/スチル_25_2.jpg"
+    },
+    {
+      "src": "/images/スチル_26_2.jpg"
+    },
+    {
+      "src": "/images/スチル_29-1.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

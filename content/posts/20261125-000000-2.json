@@ -10,17 +10,24 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_17-3.jpg",
-    "/images/スチル_14-2.jpg",
-    "/images/スチル_16-2.jpg",
-    "/images/スチル_15-4.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_17-3.jpg",
+      "caption": "アイドル"
+    },
+    {
+      "src": "/images/スチル_14-2.jpg",
+      "caption": "冬"
+    },
+    {
+      "src": "/images/スチル_16-2.jpg",
+      "caption": "鏡"
+    },
+    {
+      "src": "/images/スチル_15-4.jpg",
+      "caption": "マカロン"
+    }
   ],
-  "bulk_captions": "アイドル\n冬\n鏡\nマカロン",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

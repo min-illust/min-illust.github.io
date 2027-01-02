@@ -11,14 +11,11 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/ストーリー公開記念_6_Min.jpg"
+  "images": [
+    {
+      "src": "/images/ストーリー公開記念_6_Min.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [

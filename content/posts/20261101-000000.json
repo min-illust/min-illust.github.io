@@ -6,13 +6,15 @@
   "work_name": "",
   "charas": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/Unknown.jpg"
+  "images": [
+    {
+      "src": "/images/Unknown.jpg",
+      "caption": "500チャット&400いいねありがとう",
+      "tags": [
+        "記念イラスト"
+      ]
+    }
   ],
-  "bulk_captions": "500チャット&400いいねありがとう",
-  "bulk_tags": "記念イラスト",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

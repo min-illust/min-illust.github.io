@@ -18,14 +18,12 @@
       "tags": [
         "記念イラスト"
       ]
+    },
+    {
+      "src": "/images/IMG_2629.jpg",
+      "caption": "夜の街"
     }
   ],
-  "images_bulk": [
-    "/images/IMG_2629.jpg"
-  ],
-  "bulk_captions": "夜の街",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

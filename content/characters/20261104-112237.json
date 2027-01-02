@@ -6,80 +6,87 @@
     "恋愛",
     "日常・現代"
   ],
-  "tagline": "",
   "synopsis": "シェアハウス『四季』に引っ越してきたあなた。\n住人は全員訳アリな恋愛中…？！",
-  "profiles": [
+  "cast": [
     {
       "name": "春宮琉衣",
-      "birthday": "",
-      "items": [
-        {
-          "label": "好きな食べ物",
-          "value": "甘いもの"
-        },
-        {
-          "label": "趣味",
-          "value": "古着屋巡り、SNS"
-        },
-        {
-          "label": "入居理由",
-          "value": "家賃の安さ"
-        }
-      ]
+      "profile": {
+        "birthday": "",
+        "items": [
+          {
+            "label": "好きな食べ物",
+            "value": "甘いもの"
+          },
+          {
+            "label": "趣味",
+            "value": "古着屋巡り、SNS"
+          },
+          {
+            "label": "入居理由",
+            "value": "家賃の安さ"
+          }
+        ]
+      }
     },
     {
       "name": "夏坂律希",
-      "birthday": "",
-      "items": [
-        {
-          "label": "好きな食べ物",
-          "value": "唐揚げ、焼肉"
-        },
-        {
-          "label": "趣味",
-          "value": "車やバイクいじり"
-        },
-        {
-          "label": "入居理由",
-          "value": "音楽活動の資金を貯めるため"
-        }
-      ]
+      "profile": {
+        "birthday": "",
+        "items": [
+          {
+            "label": "好きな食べ物",
+            "value": "唐揚げ、焼肉"
+          },
+          {
+            "label": "趣味",
+            "value": "車やバイクいじり"
+          },
+          {
+            "label": "入居理由",
+            "value": "音楽活動の資金を貯めるため"
+          }
+        ]
+      }
     },
     {
       "name": "秋月慶介",
-      "birthday": "",
-      "items": [
-        {
-          "label": "好きな食べ物",
-          "value": "チーズ、生ハム"
-        },
-        {
-          "label": "趣味",
-          "value": "映画鑑賞"
-        },
-        {
-          "label": "入居理由",
-          "value": "人の気配を求めて"
-        }
-      ]
+      "profile": {
+        "birthday": "",
+        "items": [
+          {
+            "label": "好きな食べ物",
+            "value": "チーズ、生ハム"
+          },
+          {
+            "label": "趣味",
+            "value": "映画鑑賞"
+          },
+          {
+            "label": "入居理由",
+            "value": "人の気配を求めて"
+          }
+        ]
+      }
     },
     {
       "name": "冬月澄人",
-      "birthday": "",
-      "items": [
-        {
-          "label": "好きな食べ物",
-          "value": "辛い料理"
-        },
-        {
-          "label": "趣味",
-          "value": "熱帯魚の飼育"
-        },
-        {
-          "label": "入居理由",
-          "value": "人間観察を楽しむため"
-        }
-      ]
+      "profile": {
+        "birthday": "",
+        "items": [
+          {
+            "label": "好きな食べ物",
+            "value": "辛い料理"
+          },
+          {
+            "label": "趣味",
+            "value": "熱帯魚の飼育"
+          },
+          {
+            "label": "入居理由",
+            "value": "人間観察を楽しむため"
+          }
+        ]
+      }
     }
   ],
   "charas": [
@@ -88,33 +95,52 @@
     "秋月慶介",
     "冬月澄人"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6ae4977bb5f28f2a3eb9bd0a",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [
+    {
+      "name": "春宮琉衣",
+      "url": "https://s.kyarapu.com/s/6ae5e2cfdd63743748853ffa",
+      "limited": false,
+      "early": false,
+      "release": ""
+    },
+    {
+      "name": "夏坂律希",
+      "url": "https://s.kyarapu.com/s/6ae6c74fe658c0b9aa742115",
+      "limited": false,
+      "early": false,
+      "release": ""
+    },
+    {
+      "name": "秋月慶介",
+      "url": "https://s.kyarapu.com/s/6ae958a12f2310743373e85a",
+      "limited": false,
+      "early": false,
+      "release": ""
+    },
+    {
+      "name": "冬月澄人",
+      "url": "https://s.kyarapu.com/s/6aeb0219c7a884e9a864f73b",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "visibility": "通常",
   "tags": [
     "シェアハウス",
     "彼女持ち"
   ],
   "featured": false,
   "thumb": "/images/スチル_01.png",
-  "story": "https://s.kyarapu.com/s/6ae4977bb5f28f2a3eb9bd0a",
-  "talk": "",
-  "talks": [
-    {
-      "name": "春宮琉衣",
-      "url": "https://s.kyarapu.com/s/6ae5e2cfdd63743748853ffa"
-    },
-    {
-      "name": "夏坂律希",
-      "url": "https://s.kyarapu.com/s/6ae6c74fe658c0b9aa742115"
-    },
-    {
-      "name": "秋月慶介",
-      "url": "https://s.kyarapu.com/s/6ae958a12f2310743373e85a"
-    },
-    {
-      "name": "冬月澄人",
-      "url": "https://s.kyarapu.com/s/6aeb0219c7a884e9a864f73b"
-    }
-  ],
   "updates": [],
-  "illust_tags": [],
-  "visibility": "通常"
+  "illust_tags": []
 }

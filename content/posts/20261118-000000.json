@@ -8,14 +8,14 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_68_文字.png"
+  "images": [
+    {
+      "src": "/images/スチル_68_文字.png",
+      "tags": [
+        "記念イラスト"
+      ]
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "記念イラスト",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

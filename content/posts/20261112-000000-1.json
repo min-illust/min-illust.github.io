@@ -10,14 +10,16 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_01-5.jpg",
-    "/images/スチル_38.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_01-5.jpg",
+      "caption": "お風呂上がり"
+    },
+    {
+      "src": "/images/スチル_38.jpg",
+      "caption": "和服"
+    }
   ],
-  "bulk_captions": "お風呂上がり\n和服",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

@@ -14,15 +14,21 @@
     "吉瀬岳人"
   ],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_06-4.jpg",
-    "/images/a2290825-d176-49e1-a26a-26cb95c05609.jpg",
-    "/images/スチル_03-3.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_06-4.jpg",
+      "caption": "ジャケ写風",
+      "cover": true
+    },
+    {
+      "src": "/images/a2290825-d176-49e1-a26a-26cb95c05609.jpg",
+      "caption": "作詞中"
+    },
+    {
+      "src": "/images/スチル_03-3.jpg",
+      "caption": "ライブ中"
+    }
   ],
-  "bulk_captions": "ジャケ写風\n作詞中\nライブ中",
-  "bulk_tags": "",
-  "bulk_cover": 1,
   "media": [],
   "comment": "",
   "tags": [],

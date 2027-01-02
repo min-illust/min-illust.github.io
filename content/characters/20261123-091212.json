@@ -6,66 +6,95 @@
     "恋愛",
     "日常・現代"
   ],
-  "tagline": "付き合っている彼氏・創介は、何度も浮気を繰り返すどうしようもない男。\nある日、彼のマンションを訪れると、見知らぬ女性を紹介される。",
-  "synopsis": "",
-  "profiles": [
+  "synopsis": "付き合っている彼氏・創介は、何度も浮気を繰り返すどうしようもない男。\nある日、彼のマンションを訪れると、見知らぬ女性を紹介される。",
+  "cast": [
     {
       "name": "榊原創介",
-      "birthday": "8/19",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "O型"
-        },
-        {
-          "label": "身長",
-          "value": "182cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "餃子"
-        },
-        {
-          "label": "苦手なもの",
-          "value": "苦い野菜"
-        },
-        {
-          "label": "趣味",
-          "value": "食べ歩き、ボードゲーム"
-        }
-      ]
+      "profile": {
+        "birthday": "8/19",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "O型"
+          },
+          {
+            "label": "身長",
+            "value": "182cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "餃子"
+          },
+          {
+            "label": "苦手なもの",
+            "value": "苦い野菜"
+          },
+          {
+            "label": "趣味",
+            "value": "食べ歩き、ボードゲーム"
+          }
+        ]
+      }
     },
     {
       "name": "榊原智紘",
-      "birthday": "2/8",
-      "items": [
-        {
-          "label": "血液型",
-          "value": "B型"
-        },
-        {
-          "label": "身長",
-          "value": "179cm"
-        },
-        {
-          "label": "好きな食べ物",
-          "value": "鯖寿司"
-        },
-        {
-          "label": "苦手なもの",
-          "value": "甘いクリーム"
-        },
-        {
-          "label": "趣味",
-          "value": "ドライブ"
-        }
-      ]
+      "profile": {
+        "birthday": "2/8",
+        "items": [
+          {
+            "label": "血液型",
+            "value": "B型"
+          },
+          {
+            "label": "身長",
+            "value": "179cm"
+          },
+          {
+            "label": "好きな食べ物",
+            "value": "鯖寿司"
+          },
+          {
+            "label": "苦手なもの",
+            "value": "甘いクリーム"
+          },
+          {
+            "label": "趣味",
+            "value": "ドライブ"
+          }
+        ]
+      }
     }
   ],
   "charas": [
     "榊原創介",
     "榊原智紘"
   ],
+  "story_links": [
+    {
+      "name": "",
+      "url": "https://s.kyarapu.com/s/6b0403068e8d1fae413f3972",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "talk_links": [
+    {
+      "name": "榊原創介",
+      "url": "https://s.kyarapu.com/s/6b091a27bb06e15e96fbf208",
+      "limited": false,
+      "early": false,
+      "release": ""
+    },
+    {
+      "name": "榊原智紘",
+      "url": "https://s.kyarapu.com/s/6b0bb136dd6619f36b923897",
+      "limited": false,
+      "early": false,
+      "release": ""
+    }
+  ],
+  "visibility": "通常",
   "tags": [
     "兄弟",
     "彼氏",
@@ -73,28 +102,8 @@
     "浮気"
   ],
   "featured": false,
-  "visibility": "通常",
-  "release_plan": "",
   "remake": false,
   "thumb": "/images/元絵-1.png",
-  "story": "https://s.kyarapu.com/s/6b0403068e8d1fae413f3972",
-  "story_early": false,
-  "story_name": "",
-  "stories_more": [],
-  "talk": "",
-  "talk_early": false,
-  "talks": [
-    {
-      "name": "榊原創介",
-      "url": "https://s.kyarapu.com/s/6b091a27bb06e15e96fbf208",
-      "early": false
-    },
-    {
-      "name": "榊原智紘",
-      "url": "https://s.kyarapu.com/s/6b0bb136dd6619f36b923897",
-      "early": false
-    }
-  ],
   "updates": [
     {
       "date": "2026-11-29",

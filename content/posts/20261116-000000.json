@@ -8,16 +8,26 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_41-1.jpg",
-    "/images/スチル_40-2.jpg",
-    "/images/スチル_42.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_41-1.jpg",
+      "tags": [
+        "スーツ"
+      ]
+    },
+    {
+      "src": "/images/スチル_40-2.jpg",
+      "tags": [
+        "スーツ"
+      ]
+    },
+    {
+      "src": "/images/スチル_42.jpg",
+      "tags": [
+        "ヤンキー"
+      ]
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "スーツ\nスーツ\nヤンキー",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

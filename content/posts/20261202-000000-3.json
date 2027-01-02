@@ -10,15 +10,16 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/オレンジとコバルトブルー_Min.jpg",
-    "/images/カラフルなヘッドホン_Min.jpg"
+  "images": [
+    {
+      "src": "/images/オレンジとコバルトブルー_Min.jpg",
+      "caption": "オレンジとコバルトブルー"
+    },
+    {
+      "src": "/images/カラフルなヘッドホン_Min.jpg",
+      "caption": "カラフルなヘッドホン"
+    }
   ],
-  "bulk_captions": "オレンジとコバルトブルー\nカラフルなヘッドホン",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

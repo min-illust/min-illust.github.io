@@ -10,19 +10,26 @@
   "works_with": [],
   "charas_any": [],
   "charas_free": [],
-  "images": [],
-  "images_bulk": [
-    "/images/スチル_13_文字.jpg",
-    "/images/スチル_14-4.jpg",
-    "/images/スチル_12-4.jpg",
-    "/images/スチル_15-6.jpg",
-    "/images/スチル_16-3.jpg",
-    "/images/スチル_17-5.jpg"
+  "images": [
+    {
+      "src": "/images/スチル_13_文字.jpg"
+    },
+    {
+      "src": "/images/スチル_14-4.jpg"
+    },
+    {
+      "src": "/images/スチル_12-4.jpg"
+    },
+    {
+      "src": "/images/スチル_15-6.jpg"
+    },
+    {
+      "src": "/images/スチル_16-3.jpg"
+    },
+    {
+      "src": "/images/スチル_17-5.jpg"
+    }
   ],
-  "bulk_captions": "",
-  "bulk_charas": "",
-  "bulk_tags": "",
-  "bulk_cover": null,
   "media": [],
   "comment": "",
   "tags": [],

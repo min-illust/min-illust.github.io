@@ -30,6 +30,8 @@ jobs:
       - run: npm install --no-save --no-package-lock "sharp@^0.34"
       - id: pages
         uses: actions/configure-pages@v5
+      # 管理画面で保存したデータを整える（まとめて追加した画像を1枚ずつに振り分けるなど）
+      - run: node scripts/normalize.mjs
       - run: node scripts/build.mjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -52,13 +54,13 @@ jobs:
             n=$((n+1))
           done < <(find . -type f -name '*.webp')
           echo "R2に上げた画像：$n 枚（変わっていない画像：$s 枚）"
-      # 管理画面の「コラボ相手のキャラ名」の候補を最新にしておく（変わったときだけ保存。保存しても作り直しは起きない）
+      # 整えたデータと「コラボ相手のキャラ名」の候補を保存（変わったときだけ。保存しても作り直しは起きない）
       - run: |
-          if ! git diff --quiet -- content/chara_names.json || [ -n "$(git status --porcelain content/chara_names.json)" ]; then
+          if [ -n "$(git status --porcelain content)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content/chara_names.json
-            git commit -m "キャラ名一覧を更新"
+            git add content
+            git commit -m "データを整えました（画像の振り分け・キャラ名一覧）"
             git pull --rebase -q origin main && git push -q || echo "次の回で保存します"
           fi
       - uses: actions/upload-pages-artifact@v3
