@@ -327,7 +327,8 @@ for (const w of works) {
   }
   if (talk1 && !talks.some((x) => x.url === talk1)) talks.unshift({ name: w.charas.length === 1 ? w.charas[0] : "", url: talk1, early: !!raw.talk_early });
   // ストーリー：1つ目（story）＋2つ目から（stories_more）
-  const isEarlyW = String(raw.visibility || "").trim() === "先行公開";
+  // 先行公開・サイト限定のときは、ストーリー・トークごとのチェックで「どれが特別か」を選べる（チェックなし＝全部）
+  const isEarlyW = ["先行公開", "サイト限定"].includes(String(raw.visibility || "").trim());
   const stories = story ? [{ name: String(raw.story_name || "").trim(), url: story, early: isEarlyW && !!raw.story_early }] : [];
   for (const t of Array.isArray(raw.stories_more) ? raw.stories_more : []) {
     const url = String((t && t.url) || "").trim();
@@ -336,7 +337,7 @@ for (const w of works) {
   }
   const story1 = stories[0] ? stories[0].url : "";
   const talk = talks[0] ? talks[0].url : "";
-  if (String(raw.visibility || "").trim() !== "先行公開") talks.forEach((t) => { t.early = false; });
+  if (!isEarlyW) talks.forEach((t) => { t.early = false; });
   const genres = list(raw.genres).filter((g) => CHARA_GENRES.includes(g));
   const updates = (Array.isArray(raw.updates) ? raw.updates : [])
     .map((u) => ({ date: day(u && u.date), text: String((u && u.text) || "").trim() }))
@@ -531,13 +532,13 @@ console.log(`作品まとめ：${groups.length} 件`);
 <h1>作品名チェック（自分用）</h1><p><small>${esc(new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" }))} 時点。作品名の結びつき、公開の範囲が特別な作品（非表示・先行公開・サイト限定）のURL、イラストがまだない作品の確認用です。このページはどこからもリンクしていません。</small></p><p><a class="reqbtn" href="https://min-illust.netlify.app/admin/" target="_blank" rel="noopener">管理画面のホーム</a> <a class="reqbtn" href="https://min-illust.github.io/sozai/" target="_blank" rel="noopener">キャラぷ用素材の一覧</a></p>
 <h2>リクエスト</h2>${reqHTML}
 <h2>結びついていないイラスト投稿（${bad.length}件）</h2>${bad.length ? `<table><tr><th>日付</th><th>投稿</th><th>入力した作品名</th><th>候補</th></tr>${bad.map(row).join("")}</table><p><small>直し方：投稿の「キャラぷの作品」を一覧から選び直すか、作品名をキャラ（リンク集）と同じにする。キャラぷのURLを入れても結びつきます。</small></p>` : `<p class="ok">すべて結びついています</p>`}
-<h2>公開の範囲が「通常」以外の作品（${special.length}件）</h2>${special.length ? `<table><tr><th>範囲</th><th>作品</th><th>公開日</th><th>作品ページ</th></tr>${special.map((c) => `<tr><td><b>${c.visibility === "先行公開" && (c.earlyStory || c.talks.some((t) => t.early)) ? [...c.stories.filter((t) => t.early).map((t, i) => `ストーリー${t.name ? `（${t.name}）` : c.stories.length > 1 ? `（${c.stories.indexOf(t) + 1}つ目）` : ""}`), ...c.talks.filter((t) => t.early).map((t) => `トーク${t.name ? `（${t.name}）` : ""}`)].filter(Boolean).join("・") + "だけ" : ""}${esc(c.visibility)}</b>${c.remake ? "<br><small>リメイク予定</small>" : ""}${c.releasePlan ? `<br><small>${esc(c.releasePlan)} 一般公開予定</small>` : ""}</td><td>${esc(c.title)}</td><td>${esc(c.published)}</td><td><a href="${esc(SITE_URL)}/chara/w/${esc(c.id)}/" target="_blank" rel="noopener">開く</a> <button onclick="navigator.clipboard.writeText('${esc(SITE_URL)}/chara/w/${esc(c.id)}/').then(()=>this.textContent='コピー済み')">URLをコピー</button></td></tr>`).join("")}</table><p><small>非表示の作品は、このURLを知っている人だけが見られます。公開するときは、管理画面で公開の範囲を変え、公開日を実際に公開する日にしてください。</small></p>` : `<p class="ok">なし</p>`}
+<h2>公開の範囲が「通常」以外の作品（${special.length}件）</h2>${special.length ? `<table><tr><th>範囲</th><th>作品</th><th>公開日</th><th>作品ページ</th></tr>${special.map((c) => `<tr><td><b>${["先行公開", "サイト限定"].includes(c.visibility) && (c.earlyStory || c.talks.some((t) => t.early)) ? [...c.stories.filter((t) => t.early).map((t, i) => `ストーリー${t.name ? `（${t.name}）` : c.stories.length > 1 ? `（${c.stories.indexOf(t) + 1}つ目）` : ""}`), ...c.talks.filter((t) => t.early).map((t) => `トーク${t.name ? `（${t.name}）` : ""}`)].filter(Boolean).join("・") + "だけ" : ""}${esc(c.visibility)}</b>${c.remake ? "<br><small>リメイク予定</small>" : ""}${c.releasePlan ? `<br><small>${esc(c.releasePlan)} 一般公開予定</small>` : ""}</td><td>${esc(c.title)}</td><td>${esc(c.published)}</td><td><a href="${esc(SITE_URL)}/chara/w/${esc(c.id)}/" target="_blank" rel="noopener">開く</a> <button onclick="navigator.clipboard.writeText('${esc(SITE_URL)}/chara/w/${esc(c.id)}/').then(()=>this.textContent='コピー済み')">URLをコピー</button></td></tr>`).join("")}</table><p><small>非表示の作品は、このURLを知っている人だけが見られます。公開するときは、管理画面で公開の範囲を変え、公開日を実際に公開する日にしてください。</small></p>` : `<p class="ok">なし</p>`}
 <h2>イラストがまだない作品（${noIll.length}件）</h2>${noIll.length ? `<table>${noIll.map((c) => `<tr><td>${esc(c.published)}</td><td>${esc(c.title)}</td></tr>`).join("")}</table>` : `<p class="ok">なし</p>`}
 </html>`;
   await fs.mkdir(path.join(OUT, "check"), { recursive: true });
   await fs.writeFile(path.join(OUT, "check/index.html"), html);
   // 管理画面のホーム用（同じ内容をデータで）
-  const earlyLabel = (c) => c.visibility === "先行公開" && (c.earlyStory || c.talks.some((t) => t.early)) ? [...c.stories.filter((t) => t.early).map((t) => `ストーリー${t.name ? `（${t.name}）` : c.stories.length > 1 ? `（${c.stories.indexOf(t) + 1}つ目）` : ""}`), ...c.talks.filter((t) => t.early).map((t) => `トーク${t.name ? `（${t.name}）` : ""}`)].filter(Boolean).join("・") + "だけ" : "";
+  const earlyLabel = (c) => ["先行公開", "サイト限定"].includes(c.visibility) && (c.earlyStory || c.talks.some((t) => t.early)) ? [...c.stories.filter((t) => t.early).map((t) => `ストーリー${t.name ? `（${t.name}）` : c.stories.length > 1 ? `（${c.stories.indexOf(t) + 1}つ目）` : ""}`), ...c.talks.filter((t) => t.early).map((t) => `トーク${t.name ? `（${t.name}）` : ""}`)].filter(Boolean).join("・") + "だけ" : "";
   await fs.writeFile(path.join(OUT, "check/data.json"), JSON.stringify({
     built: new Date().toISOString(),
     requests: reqFile ? { updated: reqFile.updated, rows: reqList } : null,

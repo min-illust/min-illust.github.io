@@ -212,7 +212,7 @@ collections:
         widget: string
         required: false
         pattern: ['^$|^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-      - { name: story_early, label: このストーリーを先行公開（公開の範囲が「先行公開」のとき・どれにもチェックがなければ全部が先行公開）, widget: boolean, default: false, required: false }
+      - { name: story_early, label: このストーリーを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき・どれにもチェックがなければ全部）, widget: boolean, default: false, required: false }
       - { name: story_name, label: このストーリーの名前（ストーリーが2つ以上のときボタンに出ます・任意・例：本編、第1部）, widget: string, required: false }
       - name: stories_more
         label: 2つ目からのストーリー（ストーリーが2つ以上あるとき）
@@ -226,13 +226,13 @@ collections:
             label: ストーリーのURL
             widget: string
             pattern: ['^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-          - { name: early, label: このストーリーを先行公開（公開の範囲が「先行公開」のとき）, widget: boolean, default: false, required: false }
+          - { name: early, label: このストーリーを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき）, widget: boolean, default: false, required: false }
       - name: talk
         label: トークのURL（キャラぷ・トークが1つだけのとき）
         widget: string
         required: false
         pattern: ['^$|^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-      - { name: talk_early, label: このトークを先行公開（公開の範囲が「先行公開」のとき）, widget: boolean, default: false, required: false }
+      - { name: talk_early, label: このトークを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき）, widget: boolean, default: false, required: false }
       - name: talks
         label: キャラごとのトーク（シミュなど、トークが複数あるとき）
         label_singular: トーク
@@ -246,7 +246,7 @@ collections:
             label: トークのURL
             widget: string
             pattern: ['^https://([a-z0-9-]+\.)*kyarapu\.com/', "キャラぷのURL（https://〜kyarapu.com/〜）だけ入れられます"]
-          - { name: early, label: このトークを先行公開（公開の範囲が「先行公開」のとき）, widget: boolean, default: false, required: false }
+          - { name: early, label: このトークを先行公開／サイト限定にする（公開の範囲が「先行公開」「サイト限定」のとき）, widget: boolean, default: false, required: false }
       - name: updates
         label: 更新履歴（スチル追加など。新しいものを上に）
         label_singular: 更新
