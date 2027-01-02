@@ -1,19 +1,19 @@
 {
-  "updated": "2027-01-01T23:36:05.956Z",
+  "updated": "2027-01-02T13:41:57.964Z",
   "counts": {
     "request/illust/どっちもどっち。": {
       "type": "illust",
       "title": "どっちもどっち。",
       "count": 12
     },
-    "request/illust/まともな奴いないの？": {
-      "type": "illust",
-      "title": "まともな奴いないの？",
-      "count": 11
-    },
     "request/illust/幼なじみの望くんは片想い中": {
       "type": "illust",
       "title": "幼なじみの望くんは片想い中",
+      "count": 12
+    },
+    "request/illust/まともな奴いないの？": {
+      "type": "illust",
+      "title": "まともな奴いないの？",
       "count": 11
     },
     "request/illust/あの子と彼氏と彼氏の弟": {
@@ -80,6 +80,11 @@
       "type": "talk",
       "title": "あの子と彼氏と彼氏の弟",
       "count": 2
+    },
+    "request/illust/面倒な男ほどよく懐く": {
+      "type": "illust",
+      "title": "面倒な男ほどよく懐く",
+      "count": 1
     },
     "request/illust/遊び人の彼が私に本気になったら": {
       "type": "illust",
